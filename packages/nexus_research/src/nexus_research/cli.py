@@ -120,6 +120,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_dash.add_argument("--host", default="127.0.0.1")
     p_dash.add_argument("--port", type=int, default=8765)
 
+    # worker
+    p_wrk = sub.add_parser("worker", help="Manage persistent autonomous background research worker.")
+    p_wrk.add_argument("action", choices=["run", "status", "stop"], default="run", nargs="?")
+    p_wrk.add_argument("--poll-seconds", type=int, default=15)
+    p_wrk.add_argument("--max-iterations", type=int, default=None)
+
     return parser
 
 
@@ -284,6 +290,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         from nexus_research.dashboard import create_app
 
         uvicorn.run(create_app(cfg), host=args.host, port=args.port)
+        return 0
+
+    if args.command == "worker":
+        from nexus_research.worker import PersistentResearchWorker
+
+        wrk = PersistentResearchWorker(cfg)
+        if args.action == "status":
+            print(json.dumps(wrk.status(), indent=2))
+        elif args.action == "stop":
+            flag = wrk.request_stop()
+            print(json.dumps({"stop_requested": True, "flag": str(flag)}, indent=2))
+        else:
+            wrk.run_forever(poll_seconds=args.poll_seconds, max_iterations=args.max_iterations)
         return 0
 
     return 1

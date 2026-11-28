@@ -10,8 +10,8 @@ from nexus_research.storage import NexusStore
 
 SONAPSE_MECHANISMS: List[MechanismRecord] = [
     MechanismRecord(
-        mechanism_id="mech_sonapse_dual_soma",
-        name="Dual-Soma Axonal Grafts & Dendritic Integration",
+        mechanism_id="mech_dual_soma_dendrite",
+        name="Dual-Soma / Multi-Compartment Dendrites",
         programme=Programme.SONAPSE,
         description="Two-compartment soma/dendrite state integration enabling local temporal memory buffering.",
         originating_projects=["Two-Soma-Neuron-Lab", "NEUROGRAFT", "Graft-brain"],
@@ -21,10 +21,10 @@ SONAPSE_MECHANISMS: List[MechanismRecord] = [
         candidate_improvements=["Test gated dendritic decay rates across extended horizons."],
     ),
     MechanismRecord(
-        mechanism_id="mech_sonapse_homeostatic_plasticity",
-        name="Homeostatic Structural Plasticity & Pruning/Neurogenesis",
+        mechanism_id="mech_homeostatic_scaling",
+        name="Homeostatic Synaptic Scaling",
         programme=Programme.SONAPSE,
-        description="Hebbian error-modulated weight updates paired with firing-rate homeostatic scaling, magnitude pruning, and sparse regrowth.",
+        description="Activity-dependent firing-rate homeostatic gain/threshold regulation preventing runaway excitation or silence.",
         originating_projects=["Sonapse-LAB", "sonapse-evo", "SONAPSE-MORPHOGENESIS"],
         compatibility_constraints=["Requires excitatory/inhibitory sign preservation during regrowth."],
         computational_cost_notes="O(N^2) dense or O(E) sparse per plasticity step.",
@@ -32,8 +32,8 @@ SONAPSE_MECHANISMS: List[MechanismRecord] = [
         candidate_improvements=["Compare against fixed-topology baselines at equal parameter counts."],
     ),
     MechanismRecord(
-        mechanism_id="mech_sonapse_scx_exchange",
-        name="SONAPSE-SCX Connectome State Exchange",
+        mechanism_id="mech_connectome_scx",
+        name="Connectome Exchange (SCX)",
         programme=Programme.SONAPSE,
         description="Portable, content-hashed connectome snapshot representation for lineage tracking and cross-lab replay.",
         originating_projects=["SONAPSE-SCX", "SONAPSE-CONNECTOME", "SYNAPSE-ATLAS"],
@@ -42,8 +42,8 @@ SONAPSE_MECHANISMS: List[MechanismRecord] = [
         scientific_confidence="engineering_abstraction",
     ),
     MechanismRecord(
-        mechanism_id="mech_sonapse_imagination",
-        name="Computational Imagination & Internal Rollout",
+        mechanism_id="mech_computational_imagination",
+        name="Computational Imagination & Rollout",
         programme=Programme.SONAPSE,
         description="Internal world-state rollout for predictive error minimisation and planning.",
         originating_projects=["SONAPSE-ONEIRIS", "SONAPSE-RECURSION", "MindScapes"],

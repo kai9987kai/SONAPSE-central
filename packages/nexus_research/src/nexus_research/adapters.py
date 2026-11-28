@@ -211,8 +211,23 @@ class OriginalRepoPythonAdapter(BaseAdapter):
         if resume_checkpoint and resume_checkpoint.exists() and "--resume" in help_txt:
             cmd.extend(["--resume", str(resume_checkpoint)])
 
-        timeout_sec = 90 if tier == RuntimeTier.SMOKE else 300
+        timeout_sec = int(config.get("timeout_sec", 120 if tier == RuntimeTier.SMOKE else (420 if tier == RuntimeTier.PILOT else 900)))
         before_files = set(clone_dir.rglob("*"))
+
+        # Optional repository-specific setup / pre-commands (e.g. synthetic data gen or continuation step)
+        for pre_cmd in config.get("pre_commands", []):
+            if isinstance(pre_cmd, list) and pre_cmd:
+                resolved_pre = [sys.executable if tok == "python" else str(tok) for tok in pre_cmd]
+                subprocess.run(
+                    resolved_pre,
+                    cwd=str(clone_dir),
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=min(120, timeout_sec),
+                    check=False,
+                )
+
         try:
             res = subprocess.run(
                 cmd,
@@ -236,24 +251,39 @@ class OriginalRepoPythonAdapter(BaseAdapter):
         duration = round(time.perf_counter() - t0, 3)
         metrics = self._parse_metrics_from_stdout(stdout)
 
-        # Check newly emitted JSON or checkpoint files
+        # Check newly emitted JSON, CSV, or checkpoint files
         after_files = set(clone_dir.rglob("*"))
         new_files = [p for p in (after_files - before_files) if p.is_file() and ".git" not in p.parts]
         ckpt_path: Optional[str] = None
         ckpt_fmt: Optional[str] = None
+
+        def _flat(obj: Any, pfx: str = "") -> Dict[str, float]:
+            out: Dict[str, float] = {}
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    key = f"{pfx}.{k}" if pfx else str(k)
+                    if isinstance(v, (int, float)) and not isinstance(v, bool):
+                        out[key] = float(v)
+                    elif isinstance(v, (dict, list)) and len(out) < 35:
+                        out.update(_flat(v, key))
+            elif isinstance(obj, list) and obj and isinstance(obj[-1], dict):
+                out.update(_flat(obj[-1], pfx))
+            return out
+
         for nf in new_files:
-            if nf.suffix.lower() == ".json" and nf.stat().st_size < 2_000_000:
+            ext = nf.suffix.lower()
+            if ext in (".json", ".genrun") and nf.stat().st_size < 5_000_000:
                 try:
                     data = json.loads(nf.read_text(encoding="utf-8"))
-                    if isinstance(data, dict):
-                        for k, v in data.items():
-                            if isinstance(v, (int, float)) and not isinstance(v, bool):
-                                metrics[str(k)] = float(v)
+                    metrics.update(_flat(data))
+                    if ext == ".genrun":
+                        ckpt_path = str(nf)
+                        ckpt_fmt = "json"
                 except Exception:
                     pass
-            elif nf.suffix.lower() in (".pt", ".pth", ".safetensors", ".npz", ".scx") and nf.stat().st_size < 25_000_000:
+            elif ext in (".pt", ".pth", ".safetensors", ".npz", ".scx") and nf.stat().st_size < 25_000_000:
                 ckpt_path = str(nf)
-                ckpt_fmt = "torch_weights_only" if nf.suffix.lower() in (".pt", ".pth") else nf.suffix.lower().lstrip(".")
+                ckpt_fmt = "torch_weights_only" if ext in (".pt", ".pth") else ext.lstrip(".")
 
         if timed_out:
             return AdapterRunResult(

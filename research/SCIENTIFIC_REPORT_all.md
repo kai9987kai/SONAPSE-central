@@ -1,8 +1,8 @@
 # NEXUS Scientific Report — Programme: `all`
 
-- **Generated:** `2026-11-28T22:09:41.757309+00:00`
+- **Generated:** `2026-11-28T22:39:31.912677+00:00`
 - **Epistemic classification:** `preliminary_finding` (computational abstractions; not biological/clinical claims)
-- **Total experiments:** 1625 (Completed: 1581, Failed: 44)
+- **Total experiments:** 1694 (Completed: 1629, Failed: 53)
 
 ## 1. Methods & Reproducibility
 
@@ -127,7 +127,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `best_runs.f1` | 1 | 0.0 | 0.0 | None |
 | `best_runs.final_loss` | 1 | 0.171468 | 0.0 | None |
 | `best_runs.final_val_loss` | 1 | 0.721011 | 0.0 | None |
-| `best_val_loss` | 5 | 2.384167 | 1.365424 | [0.688769, 4.079565] |
+| `best_val_loss` | 25 | 1.679189 | 0.674242 | [1.400875, 1.957502] |
 | `borrows.accuracy` | 1 | 0.491667 | 0.0 | None |
 | `bptt_gru_state_rmse` | 3 | 0.298123 | 0.002443 | [0.292053, 0.304193] |
 | `by_arity.4.accuracy` | 1 | 0.05 | 0.0 | None |
@@ -171,20 +171,20 @@ All experiments were executed under controlled sequential resource limits with S
 | `compiled_circuit_step_acc` | 3 | 1.0 | 0.0 | None |
 | `config.eval_min_quality_score` | 18 | 1.05 | 0.0 | None |
 | `config.eval_samples` | 9 | 10.444444 | 7.333333 | [4.807545, 16.081343] |
-| `config.eval_size` | 33 | 116.0 | 191.007199 | [48.271792, 183.728208] |
+| `config.eval_size` | 34 | 127.647059 | 199.976041 | [57.872119, 197.421998] |
 | `config.max_eval_samples` | 9 | 3.333333 | 10.0 | [-4.353347, 11.020014] |
 | `config.partialAccuracy` | 7 | 0.55 | 0.0 | [0.55, 0.55] |
 | `config.preflightAccuracy` | 7 | 0.7 | 0.0 | [0.7, 0.7] |
 | `config.retainedAccuracy` | 7 | 0.75 | 0.0 | None |
-| `config.retention_delay` | 2 | 5.0 | 0.0 | None |
-| `config.retention_margin` | 2 | 0.05 | 0.0 | None |
+| `config.retention_delay` | 3 | 5.0 | 0.0 | None |
+| `config.retention_margin` | 3 | 0.05 | 0.0 | [0.05, 0.05] |
 | `config.rewardNoise` | 7 | 0.05 | 0.0 | [0.05, 0.05] |
 | `config.router_z_loss_coef` | 75 | 0.001 | 0.0 | [0.001, 0.001] |
 | `config.test_size` | 3 | 176.0 | 138.564065 | [-168.212218, 520.212218] |
 | `config.val_size` | 3 | 48.0 | 27.712813 | [-20.842444, 116.842444] |
 | `config_defaults.neural_comm_precision_bits` | 2 | 4.0 | 0.0 | None |
 | `config_defaults.neurowave_x2_precision_bits` | 2 | 32.0 | 0.0 | None |
-| `connection_density` | 8 | 0.958666 | 0.021723 | [0.940505, 0.976826] |
+| `connection_density` | 28 | 0.938525 | 0.06723 | [0.912456, 0.964594] |
 | `connectome_datasets.banc.neuron_count` | 1 | 155858.0 | 0.0 | None |
 | `connectome_datasets.banc.synapse_count` | 1 | 35361769.0 | 0.0 | None |
 | `connectome_datasets.flywire.neuron_count` | 1 | 139255.0 | 0.0 | None |
@@ -216,6 +216,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `core.training_receipt.parent_receipt.untrained_dev.scene_exact_accuracy` | 1 | 0.0 | 0.0 | None |
 | `core.training_receipt.untrained_dev.action_accuracy` | 1 | 0.746338 | 0.0 | None |
 | `core.training_receipt.untrained_dev.scene_exact_accuracy` | 1 | 0.0 | 0.0 | None |
+| `corrupted_test_accuracy` | 20 | 0.5405 | 0.052363 | [0.515994, 0.565006] |
 | `curriculum.eval_size` | 3 | 11.0 | 0.0 | None |
 | `curve.loss` | 1 | 0.000234 | 0.0 | None |
 | `cvar_acquisition_score` | 1 | 0.49869 | 0.0 | None |
@@ -275,7 +276,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `experiments.measured_outcomes.late_prediction_mse` | 1 | 0.011317 | 0.0 | None |
 | `experiments.measured_outcomes.recall_accuracy_baseline_da` | 1 | 0.980267 | 0.0 | None |
 | `experiments.measured_outcomes.recall_accuracy_boosted_da` | 1 | 0.998806 | 0.0 | None |
-| `expert_utilisation_entropy` | 8 | 0.978808 | 0.005247 | [0.974422, 0.983195] |
+| `expert_utilisation_entropy` | 28 | 0.80567 | 0.382666 | [0.657288, 0.954053] |
 | `f1` | 5 | 0.12 | 0.109545 | [-0.016017, 0.256017] |
 | `families.omni.builder_report.per_task.acceleration` | 1 | 834.0 | 0.0 | None |
 | `fc7237e550d9.prediction_error` | 1 | 0.237936 | 0.0 | None |
@@ -304,6 +305,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `heads.shape.dev_accuracy` | 1 | 1.0 | 0.0 | None |
 | `held_out.accuracy` | 3 | 0.711111 | 0.138898 | [0.36607, 1.056152] |
 | `heldout_accuracy` | 2 | 0.09375 | 0.044194 | [-0.303319, 0.490819] |
+| `heldout_noisy_prediction_error` | 20 | 0.004215 | 0.004276 | [0.002214, 0.006217] |
 | `historical_receipt.audit.gate_thresholds.max_dynamics_mse` | 1 | 0.045 | 0.0 | None |
 | `historical_receipt.audit.gate_thresholds.min_scene_accuracy` | 1 | 0.98 | 0.0 | None |
 | `historical_receipt.audit.gate_thresholds.min_survival_rate` | 1 | 0.9 | 0.0 | None |
@@ -313,6 +315,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `historical_receipt.initial_loss` | 1 | 0.04691 | 0.0 | None |
 | `history.di_paired_scored` | 8 | 0.80874 | 0.356365 | [0.510811, 1.106668] |
 | `history.loss` | 18 | 0.220525 | 0.186928 | [0.127568, 0.313482] |
+| `history.mean_fitness` | 1 | 50.223453 | 0.0 | None |
 | `history.train_metrics.action_loss` | 1 | 0.23123 | 0.0 | None |
 | `history.train_metrics.dynamics_mse` | 1 | 0.003506 | 0.0 | None |
 | `history.train_metrics.loss` | 1 | 0.238429 | 0.0 | None |
@@ -352,6 +355,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `learned_emulator_step_acc` | 3 | 0.001235 | 0.002139 | [-0.004078, 0.006547] |
 | `linear_rmse` | 1 | 0.025065 | 0.0 | None |
 | `linear_state_rmse` | 3 | 0.310755 | 0.010894 | [0.283692, 0.337818] |
+| `loss` | 1 | 0.024228 | 0.0 | None |
 | `loss_per_trial` | 2 | 0.428628 | 0.030316 | [0.156248, 0.701008] |
 | `maf1_lag1_autocorr` | 1 | 0.89754 | 0.0 | None |
 | `mean_baseline_reward` | 1 | 0.08181 | 0.0 | None |
@@ -453,6 +457,8 @@ All experiments were executed under controlled sequential resource limits with S
 | `nvm.eval_unseen_programs` | 3 | 20.666667 | 9.0185 | [-1.736528, 43.069861] |
 | `observations.actionCounts.task-scored` | 2 | 160.0 | 0.0 | None |
 | `observations.actionCounts.transfer-task-scored` | 1 | 256.0 | 0.0 | None |
+| `organisms.fitness` | 1 | 4.878539 | 0.0 | None |
+| `organisms.reward` | 1 | -0.005927 | 0.0 | None |
 | `overall.accuracy_delta` | 12 | -0.002389 | 0.018981 | [-0.014449, 0.009672] |
 | `paired_comparisons.mean_accuracy_difference` | 3 | 0.039062 | 0.033829 | [-0.044974, 0.123099] |
 | `pairs.candidate.modelMAE` | 1 | 1.524859 | 0.0 | None |
@@ -467,6 +473,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `payload.rows.evidence_certificate.model_diagnostics.classes.static.unscored_symbols` | 1 | 0.0 | 0.0 | None |
 | `per_task.acceleration` | 2 | 20060.0 | 28199.418434 | [-233301.722439, 273421.722439] |
 | `perplexity_delta` | 1 | 29250.015858 | 0.0 | None |
+| `phase1_retention_score` | 20 | 0.995678 | 0.004917 | [0.993377, 0.997979] |
 | `pilot_metrics.id_test.metrics.action_mean_reward_mae` | 1 | 0.007018 | 0.0 | None |
 | `pilot_metrics.id_test.metrics.candidate_reward_mae` | 1 | 0.012558 | 0.0 | None |
 | `pilot_metrics.id_test.metrics.candidate_state_delta_mse` | 1 | 0.016961 | 0.0 | None |
@@ -637,8 +644,8 @@ All experiments were executed under controlled sequential resource limits with S
 | `results.summary.legacy.lesion_retention_mean` | 1 | 0.999939 | 0.0 | None |
 | `results.v89.row_mean_loss` | 1 | 0.022801 | 0.0 | None |
 | `results.v89.token_mean_loss` | 1 | 0.02477 | 0.0 | None |
-| `retention_delay` | 4 | 5.0 | 0.0 | None |
-| `retention_margin` | 4 | 0.05 | 0.0 | None |
+| `retention_delay` | 5 | 5.0 | 0.0 | None |
+| `retention_margin` | 5 | 0.05 | 0.0 | None |
 | `reward` | 3 | -6.501886 | 0.027739 | [-6.570793, -6.432978] |
 | `reward_advantage` | 1 | 0.51201 | 0.0 | None |
 | `reward_ci95` | 3 | 1.642133 | 1.463385 | [-1.993116, 5.277383] |
@@ -646,12 +653,38 @@ All experiments were executed under controlled sequential resource limits with S
 | `rewire.swaps_accepted` | 4 | 54460.0 | 53070.036744 | [-29986.271178, 138906.271178] |
 | `rmse` | 3 | 0.261702 | 0.025261 | [0.19895, 0.324454] |
 | `rounds.accept_rate` | 1 | 0.941 | 0.0 | None |
-| `rows.metrics.damage_common.accuracy` | 6 | 0.007161 | 0.004034 | [0.002928, 0.011395] |
-| `rows.metrics.damage_common.damaged_accuracy` | 3 | 0.007161 | 0.004511 | [-0.004043, 0.018366] |
-| `rows.metrics.damage_common.donor_erased_accuracy` | 3 | 0.089193 | 0.012404 | [0.058379, 0.120006] |
-| `rows.metrics.damage_common.effect_error` | 3 | 1.972099 | 0.048326 | [1.852051, 2.092147] |
-| `rows.metrics.damage_common.invariance_error` | 3 | 0.571837 | 0.990451 | [-1.888579, 3.032253] |
-| `rows.metrics.damage_common.irrelevant_accuracy` | 3 | 0.337891 | 0.568329 | [-1.073917, 1.749699] |
+| `rows.metrics.damage_common.accuracy` | 7 | 0.006417 | 0.004176 | [0.002555, 0.01028] |
+| `rows.metrics.damage_common.damaged_accuracy` | 4 | 0.005859 | 0.004511 | [-0.001318, 0.013037] |
+| `rows.metrics.damage_common.donor_erased_accuracy` | 4 | 0.088867 | 0.010149 | [0.072718, 0.105016] |
+| `rows.metrics.damage_common.effect_error` | 4 | 1.979074 | 0.041851 | [1.912479, 2.045669] |
+| `rows.metrics.damage_common.invariance_error` | 4 | 0.428878 | 0.857755 | [-0.936002, 1.793758] |
+| `rows.metrics.damage_common.irrelevant_accuracy` | 4 | 0.253906 | 0.493503 | [-0.531368, 1.03918] |
+| `rows.metrics.damage_common.relevant_accuracy` | 1 | 0.089844 | 0.0 | None |
+| `rows.metrics.damage_common.selected_shuffle_accuracy` | 1 | 0.083984 | 0.0 | None |
+| `rows.metrics.damage_one.accuracy` | 1 | 0.976562 | 0.0 | None |
+| `rows.metrics.damage_one.damaged_accuracy` | 1 | 0.976562 | 0.0 | None |
+| `rows.metrics.damage_one.donor_erased_accuracy` | 1 | 0.087891 | 0.0 | None |
+| `rows.metrics.damage_one.effect_error` | 1 | 0.07765 | 0.0 | None |
+| `rows.metrics.damage_one.invariance_error` | 1 | 0.0 | 0.0 | None |
+| `rows.metrics.damage_one.irrelevant_accuracy` | 1 | 0.976562 | 0.0 | None |
+| `rows.metrics.damage_one.relevant_accuracy` | 1 | 0.978516 | 0.0 | None |
+| `rows.metrics.damage_one.selected_shuffle_accuracy` | 1 | 0.107422 | 0.0 | None |
+| `rows.metrics.damage_two.accuracy` | 1 | 0.970703 | 0.0 | None |
+| `rows.metrics.damage_two.damaged_accuracy` | 1 | 0.970703 | 0.0 | None |
+| `rows.metrics.damage_two.donor_erased_accuracy` | 1 | 0.087891 | 0.0 | None |
+| `rows.metrics.damage_two.effect_error` | 1 | 0.080572 | 0.0 | None |
+| `rows.metrics.damage_two.invariance_error` | 1 | 0.0 | 0.0 | None |
+| `rows.metrics.damage_two.irrelevant_accuracy` | 1 | 0.970703 | 0.0 | None |
+| `rows.metrics.damage_two.relevant_accuracy` | 1 | 0.980469 | 0.0 | None |
+| `rows.metrics.damage_two.selected_shuffle_accuracy` | 1 | 0.107422 | 0.0 | None |
+| `rows.metrics.heldout_independent.accuracy` | 1 | 0.974609 | 0.0 | None |
+| `rows.metrics.heldout_independent.damaged_accuracy` | 1 | 0.976562 | 0.0 | None |
+| `rows.metrics.heldout_independent.donor_erased_accuracy` | 1 | 0.087891 | 0.0 | None |
+| `rows.metrics.heldout_independent.effect_error` | 1 | 0.076376 | 0.0 | None |
+| `rows.metrics.heldout_independent.invariance_error` | 1 | 0.0 | 0.0 | None |
+| `rows.metrics.heldout_independent.irrelevant_accuracy` | 1 | 0.974609 | 0.0 | None |
+| `rows.metrics.heldout_independent.relevant_accuracy` | 1 | 0.980469 | 0.0 | None |
+| `rows.metrics.heldout_independent.selected_shuffle_accuracy` | 1 | 0.107422 | 0.0 | None |
 | `runConfig.partialAccuracy` | 2 | 0.55 | 0.0 | None |
 | `runConfig.preflightAccuracy` | 2 | 0.7 | 0.0 | None |
 | `runConfig.retainedAccuracy` | 2 | 0.75 | 0.0 | None |
@@ -671,10 +704,10 @@ All experiments were executed under controlled sequential resource limits with S
 | `runs.final.val_replay_nats_per_token` | 1 | 0.054963 | 0.0 | None |
 | `runs.metrics.groups.reward_clock` | 1 | 0.08321 | 0.0 | None |
 | `runs.metrics.overall_mse` | 1 | 0.103548 | 0.0 | None |
-| `runs.parameter_count` | 5 | 16686.8 | 11175.294233 | [2810.839481, 30562.760519] |
-| `runs.resources.parameter_count` | 2 | 28660.0 | 0.0 | None |
-| `runs.training_curve.loss` | 2 | 1.823237 | 0.0 | None |
-| `runs.transport_conformance.max_absolute_error` | 2 | 0.0 | 0.0 | None |
+| `runs.parameter_count` | 6 | 18682.333333 | 11126.665299 | [7005.614216, 30359.052451] |
+| `runs.resources.parameter_count` | 3 | 28660.0 | 0.0 | None |
+| `runs.training_curve.loss` | 3 | 1.823237 | 0.0 | None |
+| `runs.transport_conformance.max_absolute_error` | 3 | 0.0 | 0.0 | None |
 | `runs/expert_aux0/seed-0.eval_size` | 1 | 11.0 | 0.0 | None |
 | `runs/expert_aux0/seed-1000.eval_size` | 1 | 11.0 | 0.0 | None |
 | `scheduled_rnn_state_rmse` | 3 | 0.295587 | 0.022155 | [0.240551, 0.350623] |
@@ -786,7 +819,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `tasks.arithmetic.accuracy` | 1 | 0.6333 | 0.0 | None |
 | `tasks.arithmetic.carry_free.accuracy` | 1 | 1.0 | 0.0 | None |
 | `tasks.arithmetic.needs_carry.accuracy` | 1 | 1.0 | 0.0 | None |
-| `test_accuracy` | 8 | 0.83875 | 0.036425 | [0.808298, 0.869202] |
+| `test_accuracy` | 28 | 0.658929 | 0.125885 | [0.610116, 0.707742] |
 | `test_mse` | 2 | 0.247018 | 0.030792 | [-0.029641, 0.523676] |
 | `test_size` | 1 | 1500.0 | 0.0 | None |
 | `threshold_diagnostics.summary.best_f1_threshold` | 3 | 0.3 | 0.0 | None |
@@ -819,7 +852,7 @@ All experiments were executed under controlled sequential resource limits with S
 | `untrained_dev.dynamics_mse` | 1 | 0.062272 | 0.0 | None |
 | `v74.accuracy` | 1 | 0.8741 | 0.0 | None |
 | `v80.accuracy` | 1 | 0.6593 | 0.0 | None |
-| `val_loss` | 8 | 0.447478 | 0.095105 | [0.367968, 0.526987] |
+| `val_loss` | 28 | 2.406155 | 1.307366 | [1.899212, 2.913099] |
 | `val_mse` | 2 | 0.22139 | 0.050804 | [-0.235061, 0.677842] |
 | `validation.pytest_seconds` | 1 | 117.12 | 0.0 | None |
 | `validation_accuracy` | 24 | 0.513021 | 0.110549 | [0.46634, 0.559702] |
@@ -851,26 +884,26 @@ All experiments were executed under controlled sequential resource limits with S
 
 ## 3. Supporting Experiment IDs
 
-- `exp_supermix_137_320048e8` | `supermix` | `completed` | quality=`controlled_experiment` | metrics={'train_loss': 0.000366, 'val_loss': 0.5586, 'test_accuracy': 0.81, 'expert_utilisation_entropy': 0.972669}
-- `exp_supermix_42_a6ad6cc9` | `supermix` | `completed` | quality=`controlled_experiment` | metrics={'train_loss': 0.000372, 'val_loss': 0.629843, 'test_accuracy': 0.83, 'expert_utilisation_entropy': 0.983318}
-- `exp_sonapse_137_b1a046bb` | `sonapse` | `completed` | quality=`controlled_experiment` | metrics={'prediction_error': 0.005059, 'memory_retention_score': 0.995581, 'connectome_stability': 0.953335, 'connection_density': 0.920213}
-- `exp_sonapse_42_ae48a76b` | `sonapse` | `completed` | quality=`controlled_experiment` | metrics={'prediction_error': 0.001971, 'memory_retention_score': 0.996989, 'connectome_stability': 0.978985, 'connection_density': 0.975177}
-- `sim_html_NeuroPulse-CableLab_42_783f0a` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={'sim_xplicit_axial_stability_index': 0.06, 'sim_at_x': 0.0, 'sim_insert_example_clear_compiled': 7.0, 'sim_chirp': 1.0, 'sim_noise': 1.0, 'sim_off': 1.0, 'sim_pulse': 1.0, 'sim_ramp': 1.0, 'sim_rate': 0.0, 'sim_gates_phi': 1.0, 'has_research_bridge': 0.0, 'canvas_count': 15.0, 'svg_count': 0.0, 'console_errors': 0.0}
-- `sim_html_FLY-DIAMOND-NEXUS_42_9e5d1f` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={'has_research_bridge': 0.0, 'canvas_count': 17.0, 'svg_count': 0.0, 'console_errors': 0.0}
-- `sim_html_ODDITY-LAB_42_2b21d0` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={'sim_target': 1.0, 'sim_event_ledger_config_fnv32': 337.0, 'sim_aa4ba_t': 28.0, 'sim_paired_replication_completed': 8.0, 'has_research_bridge': 0.0, 'canvas_count': 3.0, 'svg_count': 0.0, 'console_errors': 0.0}
-- `sim_html_NEUROWEAVE-LAB_42_246ce4` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={'sim_nt_event_log_session_trace_10': 7.0, 'sim_system_disable_all_candidate': 31.0, 'has_research_bridge': 0.0, 'canvas_count': 3.0, 'svg_count': 0.0, 'console_errors': 0.0}
-- `sim_html_SONAPSE-FRACTAL_42_116771` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={'sim_y_953_day_08': 4.0, 'sim_connectome_built': 160.0, 'sim_world_regenerated': 330.0, 'has_research_bridge': 0.0, 'canvas_count': 3.0, 'svg_count': 0.0, 'console_errors': 0.0}
-- `sim_html_Two-Soma-Neuron-Lab_42_4cd27f` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={'sim_ungated_graft': 1.0, 'sim_ungated_ablation_sets_g': 1.0, 'has_research_bridge': 0.0, 'canvas_count': 2.0, 'svg_count': 2.0, 'console_errors': 0.0}
-- `mod_OmniForge_42_b15546` | `supermix` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_Supermix-Tether_42_213d28` | `supermix` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_NexusBioTwin_42_b47418` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_NEURO-VIRTUAL_42_b6717b` | `sonapse` | `failed` | quality=`negative_result` | metrics={}
-- `mod_GenesisEngine_42_158f43` | `sonapse` | `failed` | quality=`negative_result` | metrics={}
-- `mod_morpheus_42_29b315` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_SONAPSE-ONEIRIS_42_be60b5` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_SONAPSE-CONNECTOME_42_1dbe87` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_SONAPSE-SCX_42_86b97f` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={}
-- `mod_SONAPSE-ORIGIN_42_c8aff4` | `sonapse` | `completed` | quality=`reproducible_experiment` | metrics={}
+- `long_SONAPSE-ORIGIN_137_f57e7c` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_Supermix-Aether_137_ef9e19` | `supermix` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_Supermix-Tether_103_2ffc16` | `supermix` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_Supermix-Tether_102_0df06f` | `supermix` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_NEUROWEAVE-N1_256_b7eb36` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_NEUROWEAVE-N1_137_96a500` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_SONAPSE-ONEIRIS_256_3796e8` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_SONAPSE-ONEIRIS_137_dbb01e` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_SONAPSE-CONNECTOME_256_0d6bb9` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_SONAPSE-CONNECTOME_137_775777` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_GenesisEngine_512_59f670` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `long_GenesisEngine_256_2c29a4` | `sonapse` | `queued` | quality=`controlled_experiment` | metrics={}
+- `sci3_NEURO-VIRTUAL_42_54cc51` | `sonapse` | `completed` | quality=`controlled_experiment` | metrics={'provenance.nodes': 238.0, 'provenance.directedEdges': 4851.0, 'provenance.summedWeight': 20847.0, 'provenance.rawFiles.bytes': 1120.0}
+- `sci3_Supermix-Tether_101_dbd475` | `supermix` | `completed` | quality=`controlled_experiment` | metrics={'seed': 101.0, 'completed_rows': 6.0, 'classes': 10.0, 'features': 64.0, 'images': 1797.0, 'schema_version': 1.0, 'split_seed': 1729.0, 'rows': 7.0, 'config.batch_size': 128.0, 'config.data_seed': 1729.0, 'config.donor_steps': 180.0, 'config.effect_weight': 1.0, 'config.eval_size': 512.0, 'config.invariance_weight': 1.0, 'config.learning_rate': 0.02, 'config.steps': 400.0, 'config.threads': 2.0, 'config.validation_every': 50.0, 'rows.donors.config.initialization_seed': 3415720480.0, 'rows.donors.config.input_dim': 64.0, 'rows.donors.config.num_classes': 10.0, 'rows.donors.config.schema_version': 1.0, 'rows.donors.schema_version': 1.0, 'rows.donors.seed': 3415720480.0, 'rows.donors.steps': 180.0, 'rows.metrics.damage_common.accuracy': 0.001953125, 'rows.metrics.damage_common.correct_pair_rate': 0.0, 'rows.metrics.damage_common.damaged_accuracy': 0.001953125, 'rows.metrics.damage_common.donor_erased_accuracy': 0.087890625, 'rows.metrics.damage_common.donor_erasure_gap': -0.0859375, 'rows.metrics.damage_common.effect_error': 2.0, 'rows.metrics.damage_common.invariance_error': 5.0900731609228056e-09, 'rows.metrics.damage_common.irrelevant_accuracy': 0.001953125, 'rows.metrics.damage_common.irrelevant_consistency': 1.0, 'rows.metrics.damage_common.relevant_accuracy': 0.08984375, 'rows.metrics.damage_common.selected_shuffle_accuracy': 0.083984375, 'rows.metrics.damage_one.accuracy': 0.9765625, 'rows.metrics.damage_one.correct_pair_rate': 0.95703125, 'rows.metrics.damage_one.damaged_accuracy': 0.9765625, 'rows.metrics.damage_one.donor_erased_accuracy': 0.087890625, 'rows.metrics.damage_one.donor_erasure_gap': 0.888671875, 'rows.metrics.damage_one.effect_error': 0.0776502908318073, 'rows.metrics.damage_one.invariance_error': 3.355624214504644e-08, 'rows.metrics.damage_one.irrelevant_accuracy': 0.9765625, 'rows.metrics.damage_one.irrelevant_consistency': 1.0, 'rows.metrics.damage_one.relevant_accuracy': 0.978515625, 'rows.metrics.damage_one.selected_shuffle_accuracy': 0.107421875, 'rows.metrics.damage_two.accuracy': 0.970703125, 'rows.metrics.damage_two.correct_pair_rate': 0.953125, 'rows.metrics.damage_two.damaged_accuracy': 0.970703125, 'rows.metrics.damage_two.donor_erased_accuracy': 0.087890625, 'rows.metrics.damage_two.donor_erasure_gap': 0.8828125, 'rows.metrics.damage_two.effect_error': 0.08057238267261453, 'rows.metrics.damage_two.invariance_error': 4.1542672382121733e-08, 'rows.metrics.damage_two.irrelevant_accuracy': 0.970703125, 'rows.metrics.damage_two.irrelevant_consistency': 1.0, 'rows.metrics.damage_two.relevant_accuracy': 0.98046875, 'rows.metrics.damage_two.selected_shuffle_accuracy': 0.107421875, 'rows.metrics.heldout_independent.accuracy': 0.974609375, 'rows.metrics.heldout_independent.correct_pair_rate': 0.95703125, 'rows.metrics.heldout_independent.damaged_accuracy': 0.9765625, 'rows.metrics.heldout_independent.donor_erased_accuracy': 0.087890625, 'rows.metrics.heldout_independent.donor_erasure_gap': 0.88671875, 'rows.metrics.heldout_independent.effect_error': 0.07637590101952683, 'rows.metrics.heldout_independent.invariance_error': 3.471625708151279e-08, 'rows.metrics.heldout_independent.irrelevant_accuracy': 0.974609375, 'rows.metrics.heldout_independent.irrelevant_consistency': 1.0, 'rows.metrics.heldout_independent.relevant_accuracy': 0.98046875, 'rows.metrics.heldout_independent.selected_shuffle_accuracy': 0.107421875, 'rows.seed': 101.0, 'comparisons.mean_difference': -0.001953125, 'provenance.dataset_manifest.classes': 10.0, 'provenance.dataset_manifest.features': 64.0, 'provenance.dataset_manifest.images': 1797.0, 'provenance.dataset_manifest.schema_version': 1.0, 'provenance.dataset_manifest.split_seed': 1729.0}
+- `sci3_SONAPSE-MORPHOGENESIS_42_24e4d2` | `sonapse` | `failed` | quality=`negative_result` | metrics={}
+- `sci2_Supermix-Aether_42_7fd2e2` | `supermix` | `completed` | quality=`controlled_experiment` | metrics={'metadata.environment.torch_threads': 1.0, 'runs.seed': 47.0, 'runs.parameter_count': 28660.0, 'runs.train_seconds': 5.560429999983171, 'runs.executed_support_steps': 1600.0, 'runs.resources.parameter_count': 28660.0, 'runs.resources.parameter_bytes': 114640.0, 'runs.resources.persistent_buffer_bytes': 109136.0, 'runs.resources.step_flops': 3876871.0, 'runs.resources.payload_bytes_per_tick': 12288.0, 'runs.resources.phase_pilot_fraction': 0.25, 'runs.transport_conformance.payload_bytes_per_tick': 12288.0, 'runs.transport_conformance.max_absolute_error': 3.421628537447763e-08, 'runs.training_updates': 40.0, 'runs.training_curve.update': 40.0, 'runs.training_curve.loss': 1.823237419128418, 'runs.training_curve.gradient_norm': 0.6021036505699158, 'runs.training_curve.support_action_accuracy': 0.125, 'runs.evaluation.success_rate': 0.25, 'runs.evaluation.mean_return': 0.17250000000000001, 'runs.evaluation.executed_steps': 192.0, 'runs.evaluation.episodes.seed': 1000047023.0, 'runs.evaluation.episodes.return': -0.09, 'runs.retention.success_rate': 0.2916666666666667, 'runs.retention.mean_return': 0.19625, 'runs.retention.executed_steps': 236.0, 'runs.retention.episodes.seed': 2000047023.0, 'runs.retention.episodes.return': -0.11, 'runs.interventions.zero_gain.success_rate': 0.25, 'runs.interventions.zero_gain.mean_return': 0.17250000000000001, 'runs.interventions.zero_gain.executed_steps': 192.0, 'runs.interventions.zero_gain.episodes.seed': 1000047023.0, 'runs.interventions.zero_gain.episodes.return': -0.09, 'runs.interventions.erase_packets.success_rate': 0.25, 'runs.interventions.erase_packets.mean_return': 0.17250000000000001, 'runs.interventions.erase_packets.executed_steps': 192.0, 'runs.interventions.erase_packets.episodes.seed': 1000047023.0, 'runs.interventions.erase_packets.episodes.return': -0.09, 'runs.interventions.shuffle_phase.success_rate': 0.25, 'runs.interventions.shuffle_phase.mean_return': 0.17250000000000001, 'runs.interventions.shuffle_phase.executed_steps': 192.0, 'runs.interventions.shuffle_phase.episodes.seed': 1000047023.0, 'runs.interventions.shuffle_phase.episodes.return': -0.09, 'runs.interventions.random_phase.success_rate': 0.25, 'runs.interventions.random_phase.mean_return': 0.17250000000000001, 'runs.interventions.random_phase.executed_steps': 192.0, 'runs.interventions.random_phase.episodes.seed': 1000047023.0, 'runs.interventions.random_phase.episodes.return': -0.09, 'environment.torch_threads': 1.0, 'files.size_bytes': 145667.0, 'schema_version': 1.0, 'config.updates': 40.0, 'config.batch_size': 8.0, 'config.evaluation_episodes': 24.0, 'config.learning_rate': 0.003, 'config.delay': 3.0, 'config.horizon': 9.0, 'config.retention_delay': 5.0, 'config.retention_margin': 0.05, 'config.min_confirmatory_seeds': 30.0, 'updates': 40.0, 'batch_size': 8.0, 'evaluation_episodes': 24.0, 'learning_rate': 0.003, 'delay': 3.0, 'horizon': 9.0, 'retention_delay': 5.0, 'retention_margin': 0.05, 'min_confirmatory_seeds': 30.0}
+- `sci2_SONAPSE-MORPHOGENESIS_7_26e5ae` | `sonapse` | `failed` | quality=`negative_result` | metrics={}
+- `sci2_Supermix-Tether_42_da719c` | `supermix` | `failed` | quality=`negative_result` | metrics={}
+- `sci2_NEURO-VIRTUAL_42_f5458d` | `sonapse` | `failed` | quality=`negative_result` | metrics={'provenance.nodes': 238.0, 'provenance.directedEdges': 4851.0, 'provenance.summedWeight': 20847.0, 'provenance.rawFiles.bytes': 1120.0}
+- `ablate_sonapse_full_sonapse_dual_soma_homeostatic_2026` | `sonapse` | `completed` | quality=`controlled_experiment` | metrics={'phase1_retention_score': 0.993996, 'heldout_noisy_prediction_error': 0.006691, 'connection_density': 0.829365}
 
 ## 4. Failures & Negative Results
 

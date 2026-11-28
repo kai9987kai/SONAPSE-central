@@ -1,31 +1,24 @@
 # OMNIS-PRIME Evidence-Driven Mechanism Selection Matrix
 
-> Candidate combinations are testable hypotheses only; do not combine mechanisms without controlled additive/antagonistic ablations.
+> Priority is determined by empirical run completion, seed replication, and failure history (never repository count alone).
 
-| Mechanism | Programme | Confidence | Implementations | Priority |
-|---|---|---|---:|---|
-| **Dual-Soma Axonal Grafts & Dendritic Integration** (`mech_sonapse_dual_soma`) | `sonapse` | `preliminary` | 3 | `medium` |
-| **Homeostatic Structural Plasticity & Pruning/Neurogenesis** (`mech_sonapse_homeostatic_plasticity`) | `sonapse` | `preliminary` | 3 | `medium` |
-| **SONAPSE-SCX Connectome State Exchange** (`mech_sonapse_scx_exchange`) | `sonapse` | `engineering_abstraction` | 3 | `medium` |
-| **Computational Imagination & Internal Rollout** (`mech_sonapse_imagination`) | `sonapse` | `exploratory` | 3 | `medium` |
-| **Specialist Mixture-of-Experts Routing** (`mech_supermix_moe_routing`) | `supermix` | `preliminary` | 3 | `medium` |
-| **Model Grafting & Tethered Continuation** (`mech_supermix_tether_graft`) | `supermix` | `preliminary` | 3 | `medium` |
-| **Antipode Failure-Guided Diagnostics** (`mech_supermix_antipode_failure`) | `supermix` | `preliminary` | 3 | `medium` |
-| **Dual-Soma / Multi-Compartment Dendrites** (`mech_dual_soma_dendrite`) | `sonapse` | `preliminary` | 22 | `high` |
-| **Neuromodulatory Gating** (`mech_neuromodulation`) | `sonapse` | `preliminary` | 21 | `high` |
-| **Connectome Exchange (SCX)** (`mech_connectome_scx`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Developmental Morphogenesis** (`mech_morphogenesis`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Failure-Guided / Antipode Learning** (`mech_failure_guided`) | `supermix` | `preliminary` | 10 | `high` |
-| **Structural Pruning & Neurogenesis** (`mech_structural_pruning`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Neural & Axonal Grafting** (`mech_axonal_graft`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Computational Imagination & Rollout** (`mech_computational_imagination`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Causal Tracing & Faultline Diagnostics** (`mech_causal_trace`) | `shared` | `preliminary` | 30 | `high` |
-| **Homeostatic Synaptic Scaling** (`mech_homeostatic_scaling`) | `sonapse` | `preliminary` | 23 | `high` |
-| **Multimodal Representation Fusion** (`mech_multimodal_fusion`) | `supermix` | `preliminary` | 30 | `high` |
-| **STDP & Hebbian Plasticity** (`mech_stdp_hebbian`) | `sonapse` | `preliminary` | 25 | `high` |
-| **Neural Oscillations & Synchrony** (`mech_neural_oscillation`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Metabolic / Energy Virtualisation** (`mech_metabolic_constraint`) | `sonapse` | `preliminary` | 30 | `high` |
-| **Mixture-of-Experts (MoE) Routing** (`mech_moe_routing`) | `supermix` | `preliminary` | 30 | `high` |
-| **Knowledge Distillation & Grafting** (`mech_model_distillation`) | `supermix` | `preliminary` | 30 | `high` |
-| **Continual Learning & Experience Replay** (`mech_continual_replay`) | `shared` | `preliminary` | 30 | `high` |
-| **Neuroevolution & Genetic Search** (`mech_evolutionary_search`) | `shared` | `preliminary` | 30 | `high` |
+| Mechanism Family | Programme | Variants | Completed / Failed Runs | Confidence | Priority |
+|---|---|---:|---:|---|---|
+| **Dual-Soma / Multi-Compartment Dendrites** (`mech_dual_soma_dendrite`) | `sonapse` | 8 | 18 / 10 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Neuromodulatory Gating** (`mech_neuromodulation`) | `sonapse` | 12 | 13 / 12 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Connectome Exchange (SCX)** (`mech_connectome_scx`) | `sonapse` | 12 | 17 / 15 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Developmental Morphogenesis** (`mech_morphogenesis`) | `sonapse` | 12 | 10 / 11 | `preliminary` | `caution_elevated_failure_rate` |
+| **Failure-Guided / Antipode Learning** (`mech_failure_guided`) | `supermix` | 11 | 3 / 6 | `preliminary` | `caution_elevated_failure_rate` |
+| **Structural Pruning & Neurogenesis** (`mech_structural_pruning`) | `sonapse` | 12 | 14 / 12 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Neural & Axonal Grafting** (`mech_axonal_graft`) | `sonapse` | 12 | 13 / 12 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Computational Imagination & Rollout** (`mech_computational_imagination`) | `sonapse` | 12 | 8 / 11 | `preliminary` | `caution_elevated_failure_rate` |
+| **Causal Tracing & Faultline Diagnostics** (`mech_causal_trace`) | `shared` | 12 | 6 / 13 | `preliminary` | `caution_elevated_failure_rate` |
+| **Homeostatic Synaptic Scaling** (`mech_homeostatic_scaling`) | `sonapse` | 4 | 11 / 9 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Multimodal Representation Fusion** (`mech_multimodal_fusion`) | `supermix` | 12 | 7 / 11 | `preliminary` | `caution_elevated_failure_rate` |
+| **STDP & Hebbian Plasticity** (`mech_stdp_hebbian`) | `sonapse` | 1 | 16 / 16 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Neural Oscillations & Synchrony** (`mech_neural_oscillation`) | `sonapse` | 12 | 5 / 6 | `preliminary` | `caution_elevated_failure_rate` |
+| **Metabolic / Energy Virtualisation** (`mech_metabolic_constraint`) | `sonapse` | 2 | 9 / 15 | `preliminary` | `caution_elevated_failure_rate` |
+| **Mixture-of-Experts (MoE) Routing** (`mech_moe_routing`) | `supermix` | 12 | 12 / 12 | `preliminary` | `moderate_candidate_needs_ablation` |
+| **Knowledge Distillation & Grafting** (`mech_model_distillation`) | `supermix` | 12 | 10 / 11 | `preliminary` | `caution_elevated_failure_rate` |
+| **Continual Learning & Experience Replay** (`mech_continual_replay`) | `shared` | 12 | 2 / 6 | `preliminary` | `caution_elevated_failure_rate` |
+| **Neuroevolution & Genetic Search** (`mech_evolutionary_search`) | `shared` | 12 | 2 / 3 | `preliminary` | `caution_elevated_failure_rate` |

@@ -3,7 +3,7 @@
     "repo_id": "Kai9987kai/SONAPSE-EVIDENCE",
     "repo_type": "dataset",
     "file_count": 664,
-    "total_bytes": 71099058,
+    "total_bytes": 71335168,
     "sample_paths": [
       "archive/historical_experiments/historical_experiments.json",
       "archive/negative_results/negative_findings.jsonl",
@@ -15,7 +15,7 @@
     "repo_id": "Kai9987kai/SUPERMIX-EVIDENCE",
     "repo_type": "dataset",
     "file_count": 566,
-    "total_bytes": 105570480,
+    "total_bytes": 105806590,
     "sample_paths": [
       "archive/historical_experiments/historical_experiments.json",
       "archive/negative_results/negative_findings.jsonl",
@@ -51,7 +51,7 @@
     "repo_id": "Kai9987kai/NEXUS-CROSSRESEARCH",
     "repo_type": "dataset",
     "file_count": 16,
-    "total_bytes": 1079624,
+    "total_bytes": 1087057,
     "sample_paths": [
       "connectome_lineage/sonapse_lineage.json",
       "cross_project_comparisons/knowledge_graph.json",
@@ -75,7 +75,7 @@
     "repo_id": "Kai9987kai/NEXUS-REGISTRY",
     "repo_type": "dataset",
     "file_count": 17,
-    "total_bytes": 1495407,
+    "total_bytes": 1489794,
     "sample_paths": [
       "architecture_catalogue/architectures.json",
       "canonical_truth.json",

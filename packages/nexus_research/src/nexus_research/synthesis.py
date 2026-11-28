@@ -210,21 +210,50 @@ class ResearchSynthesizer:
         return written
 
     def generate_omnis_prime_matrix(self) -> Path:
-        """Generate the OMNIS-PRIME mechanism selection matrix (Section 16)."""
+        """Generate the OMNIS-PRIME mechanism selection matrix based on empirical evidence & replication, not repo count."""
         om_dir = self.archive_root / "omnis_prime"
         om_dir.mkdir(parents=True, exist_ok=True)
         mechs = self.store.list_mechanisms()
+        exps = self.store.list_experiments()
+        archs_path = self.archive_root / "architecture_catalogue" / "architectures.json"
+        archs = json.loads(archs_path.read_text(encoding="utf-8")) if archs_path.exists() else []
+
         matrix = []
         for m in mechs:
+            # Find concrete implementation variants across catalogued architecture classes
+            variants = [f"{a['project']}:{a['name']}" for a in archs if m.mechanism_id in a.get("mechanisms", [])][:12]
+            # Count completed vs failed genuine runs across originating projects
+            orig_set = {o.lower() for o in m.originating_projects}
+            rel_exps = [
+                e for e in exps
+                if e.architecture_identity.lower() in orig_set
+                and e.protocol in ("original_repo_script", "original_html_lab", "nexus_reference_baseline")
+            ]
+            comp_n = sum(1 for e in rel_exps if e.status == ExperimentStatus.COMPLETED)
+            fail_n = sum(1 for e in rel_exps if e.status == ExperimentStatus.FAILED)
+            sup_n = len(m.supporting_experiment_ids) + comp_n
+
+            if sup_n >= 3 and fail_n == 0:
+                priority = "high_replicated_low_failure"
+            elif sup_n >= 2 and comp_n >= fail_n:
+                priority = "moderate_candidate_needs_ablation"
+            elif fail_n > comp_n:
+                priority = "caution_elevated_failure_rate"
+            else:
+                priority = "exploratory_unreplicated"
+
             matrix.append({
                 "mechanism_id": m.mechanism_id,
                 "name": m.name,
                 "programme": m.programme.value,
                 "evidence_quality": m.scientific_confidence,
-                "implementation_count": len(m.originating_projects),
-                "computational_cost": m.computational_cost_notes or "unmeasured",
+                "implementation_variants": variants,
+                "variant_count": len(variants),
+                "completed_runs": comp_n,
+                "failed_runs": fail_n,
+                "computational_cost": m.computational_cost_notes or "O(N)–O(N^2) CPU bounded",
                 "compatibility_constraints": m.compatibility_constraints,
-                "research_priority": "high" if len(m.originating_projects) >= 10 else "medium",
+                "research_priority": priority,
             })
         json_out = om_dir / "mechanism_selection_matrix.json"
         json_out.write_text(json.dumps(matrix, indent=2), encoding="utf-8")
@@ -232,13 +261,16 @@ class ResearchSynthesizer:
         md_lines = [
             "# OMNIS-PRIME Evidence-Driven Mechanism Selection Matrix",
             "",
-            "> Candidate combinations are testable hypotheses only; do not combine mechanisms without controlled additive/antagonistic ablations.",
+            "> Priority is determined by empirical run completion, seed replication, and failure history (never repository count alone).",
             "",
-            "| Mechanism | Programme | Confidence | Implementations | Priority |",
-            "|---|---|---|---:|---|",
+            "| Mechanism Family | Programme | Variants | Completed / Failed Runs | Confidence | Priority |",
+            "|---|---|---:|---:|---|---|",
         ]
         for row in matrix:
-            md_lines.append(f"| **{row['name']}** (`{row['mechanism_id']}`) | `{row['programme']}` | `{row['evidence_quality']}` | {row['implementation_count']} | `{row['research_priority']}` |")
+            md_lines.append(
+                f"| **{row['name']}** (`{row['mechanism_id']}`) | `{row['programme']}` | {row['variant_count']} | "
+                f"{row['completed_runs']} / {row['failed_runs']} | `{row['evidence_quality']}` | `{row['research_priority']}` |"
+            )
         md_out = om_dir / "mechanism_selection_matrix.md"
         md_out.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
         return md_out

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:09:34.856857+00:00",
+  "generated_at": "2026-11-28T22:39:30.447440+00:00",
   "repositories_discovered": 266,
   "repositories_relevant": 134,
   "repositories_inspected": 134,
@@ -9,8 +9,11 @@
     "technical_report": 187,
     "original_paper": 54
   },
-  "experiments_total_records": 1625,
+  "experiments_total_records": 1694,
   "experiments_by_protocol": {
+    "original_repo_longitudinal": 12,
+    "original_repo_scientific": 17,
+    "controlled_ablation": 40,
     "nexus_reference_baseline": 12,
     "original_html_lab": 12,
     "original_repo_script": 47,
@@ -21,12 +24,13 @@
     "adapter:sonapse_connectome_plasticity": 2
   },
   "experiments_by_status": {
-    "completed": 1581,
-    "failed": 44
+    "queued": 12,
+    "completed": 1629,
+    "failed": 53
   },
-  "failure_diagnostics_records": 31,
-  "checkpoints_unique_sha256": 516,
-  "mechanisms_registered": 25,
-  "total_training_steps": 2378,
-  "total_compute_seconds": 923.925
+  "failure_diagnostics_records": 40,
+  "checkpoints_unique_sha256": 521,
+  "mechanisms_registered": 18,
+  "total_training_steps": 33328,
+  "total_compute_seconds": 1976.284
 }
