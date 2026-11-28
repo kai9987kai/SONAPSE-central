@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-research"
+version = "0.1.0"
+description = "Shared longitudinal experimentation, scientific evidence, and cross-architecture intelligence infrastructure for SONAPSE-CENTRAL and SUPERMIX-CENTRAL."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyarrow>=15.0",
+    "duckdb>=1.0",
+    "huggingface_hub>=0.24",
+    "psutil>=5.9",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+nexus = "nexus_research.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
