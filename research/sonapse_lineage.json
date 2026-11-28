@@ -1,0 +1,57 @@
+[
+  {
+    "generation": 1,
+    "architecture": "SONAPSE-ORIGIN",
+    "status": "foundational_connectome",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 2,
+    "architecture": "Sonapse-LAB",
+    "parent": "SONAPSE-ORIGIN",
+    "status": "executable_plasticity_lab",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 3,
+    "architecture": "sonapse-evo",
+    "parent": "Sonapse-LAB",
+    "status": "evolutionary_connectome_search",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 4,
+    "architecture": "SONAPSE-MORPHOGENESIS",
+    "parent": "sonapse-evo",
+    "status": "developmental_growth_rules",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 5,
+    "architecture": "SONAPSE-CONNECTOME",
+    "parent": "SONAPSE-MORPHOGENESIS",
+    "status": "structured_connectome_graph",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 6,
+    "architecture": "SONAPSE-SCX",
+    "parent": "SONAPSE-CONNECTOME",
+    "status": "connectome_exchange_format",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 7,
+    "architecture": "SONAPSE-ONEIRIS",
+    "parent": "SONAPSE-CONNECTOME",
+    "status": "computational_imagination",
+    "evidence": "confirmed_repo"
+  },
+  {
+    "generation": 8,
+    "architecture": "SONAPSE-RECURSION",
+    "parent": "SONAPSE-ONEIRIS",
+    "status": "recursive_neural_simulation",
+    "evidence": "confirmed_repo"
+  }
+]
