@@ -33,7 +33,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", type=Path, required=True)
     ap.add_argument("--pin", required=True)
-    ap.add_argument("--script", required=True)
+    ap.add_argument("--script", default="", help="repo-relative script path")
+    ap.add_argument("--module", default="", help="run `python -m MODULE` with the fresh copy's src/ on PYTHONPATH instead of a script")
     ap.add_argument("--results", required=True, help="results directory the tier writes, relative to repo")
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=3000)
@@ -57,8 +58,15 @@ def main():
     if stale.exists():
         shutil.rmtree(stale)
     t0 = time.perf_counter()
-    proc = subprocess.run([sys.executable, a.script, *[x for x in a.args if x != "--"]], cwd=run_dir, capture_output=True,
-                          text=True, timeout=a.timeout)
+    import os
+    env = dict(os.environ)
+    if a.module:
+        env["PYTHONPATH"] = os.pathsep.join([str(run_dir / "src"), str(run_dir)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        cmd = [sys.executable, "-m", a.module]
+    else:
+        cmd = [sys.executable, a.script]
+    proc = subprocess.run([*cmd, *[x for x in a.args if x != "--"]], cwd=run_dir, capture_output=True,
+                          text=True, timeout=a.timeout, env=env)
     wall = time.perf_counter() - t0
     files, counters = {}, []
     res = run_dir / a.results
@@ -77,7 +85,7 @@ def main():
                         for k in COUNTER_KEYS:
                             if isinstance(node.get(k), (int, float)) and not isinstance(node.get(k), bool) and ("seed" in node or "arm" in node):
                                 counters.append(dict(file=rel, path=p, key=k, value=node[k], seed=node.get("seed"), arm=node.get("arm")))
-    receipt = dict(repository_revision=rev, excluded_from_copy=excluded, script=a.script, args=a.args, returncode=proc.returncode, wall_seconds=wall,
+    receipt = dict(repository_revision=rev, excluded_from_copy=excluded, script=a.script or f"-m {a.module}", args=a.args, returncode=proc.returncode, wall_seconds=wall,
                    stdout_tail=proc.stdout[-6000:], stderr_tail=proc.stderr[-3000:], result_files=files,
                    native_counters=counters, native_counter_status="found" if counters else "absent_in_native_rows")
     a.output.parent.mkdir(parents=True, exist_ok=True)

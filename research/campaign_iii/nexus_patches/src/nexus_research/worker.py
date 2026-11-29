@@ -73,6 +73,26 @@ class PersistentResearchWorker:
         }
         self.heartbeat_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
+    @property
+    def _daily_ledger(self) -> Path:
+        return Path(self.config.root_dir) / "data" / "daily_compute.json"
+
+    def _daily_used(self) -> float:
+        try:
+            return float(json.loads(self._daily_ledger.read_text()).get(time.strftime("%Y-%m-%d"), 0.0))
+        except (OSError, ValueError):
+            return 0.0
+
+    def _add_daily(self, seconds: float) -> float:
+        try:
+            data = json.loads(self._daily_ledger.read_text())
+        except (OSError, ValueError):
+            data = {}
+        today = time.strftime("%Y-%m-%d")
+        data[today] = float(data.get(today, 0.0)) + float(seconds)
+        self._daily_ledger.write_text(json.dumps(data, indent=1))
+        return data[today]
+
     def request_stop(self) -> Path:
         self.stop_flag_path.write_text("stop requested\n", encoding="utf-8")
         return self.stop_flag_path
@@ -104,7 +124,7 @@ class PersistentResearchWorker:
 
         started_at = utc_now_iso()
         session_completed = 0
-        daily_compute_sec = 0.0
+        daily_compute_sec = self._daily_used()
         max_daily_sec = self.config.resource_profile.max_daily_compute_hours * 3600.0
         iters = 0
 
@@ -116,6 +136,7 @@ class PersistentResearchWorker:
                 self._write_heartbeat("stopped", started_at, session_completed, daily_compute_sec, note="STOP_WORKER flag detected.")
                 break
 
+            daily_compute_sec = self._daily_used()  # per-date ledger: survives restarts, resets at local midnight
             if daily_compute_sec >= max_daily_sec:
                 self._write_heartbeat("daily_budget_reached", started_at, session_completed, daily_compute_sec, note="Daily compute budget reached; sleeping.")
                 if max_iterations and iters >= max_iterations:
@@ -149,7 +170,7 @@ class PersistentResearchWorker:
             finally:
                 _hold_awake(False)
             elapsed = time.perf_counter() - t0
-            daily_compute_sec += elapsed
+            daily_compute_sec = self._add_daily(elapsed)
 
             if done_list:
                 session_completed += len(done_list)
