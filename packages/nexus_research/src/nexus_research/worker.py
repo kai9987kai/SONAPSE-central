@@ -82,6 +82,11 @@ class PersistentResearchWorker:
         if self.stop_flag_path.exists():
             self.stop_flag_path.unlink()
 
+        # Restart recovery: reset any stale RUNNING experiments from an interrupted worker back to QUEUED
+        for stale in self.store.list_experiments(status=ExperimentStatus.RUNNING.value):
+            stale.status = ExperimentStatus.QUEUED
+            self.store.upsert_experiment(stale)
+
         started_at = utc_now_iso()
         session_completed = 0
         daily_compute_sec = 0.0

@@ -181,27 +181,32 @@ class OriginalRepoPythonAdapter(BaseAdapter):
             py_paths.insert(0, str(clone_dir / "src"))
         env["PYTHONPATH"] = os.pathsep.join(py_paths)
 
-        help_res = subprocess.run(
-            [*base_exec, "--help"],
-            cwd=str(clone_dir),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=15,
-            check=False,
-        )
-        help_txt = (help_res.stdout + help_res.stderr).lower() if help_res.returncode == 0 else ""
         explicit_args = config.get("cli_args")
-        if isinstance(explicit_args, list) and explicit_args:
-            cmd.extend([str(a) for a in explicit_args])
+        if config.get("skip_help_probe"):
+            help_txt = ""
+            if isinstance(explicit_args, list) and explicit_args:
+                cmd.extend([str(a) for a in explicit_args])
         else:
-            for subcmd in ("run-experiments", "experiments", "benchmark", "pilot", "smoke", "eval", "train", "run"):
-                if re.search(rf"[\{{,\s]{re.escape(subcmd)}[\}},\s]", help_txt):
-                    if subcmd == "smoke" and tier == RuntimeTier.PILOT and "pilot" in help_txt:
-                        cmd.append("pilot")
-                    else:
-                        cmd.append(subcmd)
-                    break
+            help_res = subprocess.run(
+                [*base_exec, "--help"],
+                cwd=str(clone_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+            help_txt = (help_res.stdout + help_res.stderr).lower() if help_res.returncode == 0 else ""
+            if isinstance(explicit_args, list) and explicit_args:
+                cmd.extend([str(a) for a in explicit_args])
+            else:
+                for subcmd in ("run-experiments", "experiments", "benchmark", "pilot", "smoke", "eval", "train", "run"):
+                    if re.search(rf"[\{{,\s]{re.escape(subcmd)}[\}},\s]", help_txt):
+                        if subcmd == "smoke" and tier == RuntimeTier.PILOT and "pilot" in help_txt:
+                            cmd.append("pilot")
+                        else:
+                            cmd.append(subcmd)
+                        break
         if "--seed" in help_txt:
             cmd.extend(["--seed", str(seed)])
         if "--steps" in help_txt:
@@ -213,6 +218,28 @@ class OriginalRepoPythonAdapter(BaseAdapter):
 
         timeout_sec = int(config.get("timeout_sec", 120 if tier == RuntimeTier.SMOKE else (420 if tier == RuntimeTier.PILOT else 900)))
         before_files = set(clone_dir.rglob("*"))
+
+        # Apply optional YAML/JSON config overrides in the disposable clone (e.g. true seed propagation)
+        cfg_overrides = config.get("config_overrides")
+        if isinstance(cfg_overrides, dict):
+            import yaml
+
+            for rel_cfg, patch_dict in cfg_overrides.items():
+                cfg_file = clone_dir / str(rel_cfg)
+                if cfg_file.exists() and isinstance(patch_dict, dict):
+                    if cfg_file.suffix.lower() in (".yaml", ".yml"):
+                        loaded = yaml.safe_load(cfg_file.read_text(encoding="utf-8")) or {}
+                        for pk, pv in patch_dict.items():
+                            if isinstance(pv, dict) and isinstance(loaded.get(pk), dict):
+                                loaded[pk].update(pv)
+                            else:
+                                loaded[pk] = pv
+                        cfg_file.write_text(yaml.safe_dump(loaded, sort_keys=False), encoding="utf-8")
+                    elif cfg_file.suffix.lower() == ".json":
+                        loaded = json.loads(cfg_file.read_text(encoding="utf-8"))
+                        if isinstance(loaded, dict):
+                            loaded.update(patch_dict)
+                            cfg_file.write_text(json.dumps(loaded, indent=2), encoding="utf-8")
 
         # Optional repository-specific setup / pre-commands (e.g. synthetic data gen or continuation step)
         for pre_cmd in config.get("pre_commands", []):
