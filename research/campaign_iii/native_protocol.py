@@ -37,6 +37,7 @@ def main():
     ap.add_argument("--results", required=True, help="results directory the tier writes, relative to repo")
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=3000)
+    ap.add_argument("--exclude", default="", help="comma list of repo-relative dirs NOT copied (e.g. archived checkpoints) so state is regenerated")
     ap.add_argument("args", nargs="*")
     a = ap.parse_args()
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=a.repo, text=True).strip()
@@ -45,7 +46,13 @@ def main():
     run_dir = a.output.parent / (a.output.stem + "_repo")
     if run_dir.exists():
         shutil.rmtree(run_dir)
-    shutil.copytree(a.repo, run_dir, ignore=shutil.ignore_patterns(".git"))
+    excluded = [x for x in a.exclude.split(",") if x]
+
+    def ignore(dirpath, names):
+        rel = Path(dirpath).resolve().relative_to(a.repo.resolve()).as_posix()
+        return [n for n in names if n == ".git" or (f"{rel}/{n}" if rel != "." else n) in excluded]
+
+    shutil.copytree(a.repo, run_dir, ignore=ignore)
     stale = run_dir / a.results
     if stale.exists():
         shutil.rmtree(stale)
@@ -70,7 +77,7 @@ def main():
                         for k in COUNTER_KEYS:
                             if isinstance(node.get(k), (int, float)) and not isinstance(node.get(k), bool) and ("seed" in node or "arm" in node):
                                 counters.append(dict(file=rel, path=p, key=k, value=node[k], seed=node.get("seed"), arm=node.get("arm")))
-    receipt = dict(repository_revision=rev, script=a.script, args=a.args, returncode=proc.returncode, wall_seconds=wall,
+    receipt = dict(repository_revision=rev, excluded_from_copy=excluded, script=a.script, args=a.args, returncode=proc.returncode, wall_seconds=wall,
                    stdout_tail=proc.stdout[-6000:], stderr_tail=proc.stderr[-3000:], result_files=files,
                    native_counters=counters, native_counter_status="found" if counters else "absent_in_native_rows")
     a.output.parent.mkdir(parents=True, exist_ok=True)
