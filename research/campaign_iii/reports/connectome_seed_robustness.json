@@ -1,0 +1,362 @@
+[
+ {
+  "experiment": "EXP_003",
+  "title": "Neural Signal Propagation",
+  "comparison": "fast_vs_slow_peak_comparison",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 0,
+  "archived_seed42_significant": false,
+  "verdict": "consistent_direction_not_significant",
+  "per_seed": {
+   "42": [
+    0.0014726222219839658,
+    0.9660389496232062
+   ],
+   "101": [
+    0.00164163466702405,
+    0.9588262859283032
+   ],
+   "202": [
+    0.0011730238116340885,
+    0.9747818332986096
+   ],
+   "303": [
+    0.0013570225635685107,
+    0.965468266927684
+   ],
+   "404": [
+    0.001473223840764315,
+    0.9686936896656974
+   ],
+   "505": [
+    0.0021461424307770427,
+    0.9388118489644199
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_004",
+  "title": "Network Disruption and Lesion Effects",
+  "comparison": "baseline_vs_hub_local_efficiency",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 0,
+  "archived_seed42_significant": false,
+  "verdict": "consistent_direction_not_significant",
+  "per_seed": {
+   "42": [
+    0.06642909416246151,
+    0.19505945361729352
+   ],
+   "101": [
+    0.058758374717547246,
+    0.14270187347216684
+   ],
+   "202": [
+    0.071982732206328,
+    0.1813989316440852
+   ],
+   "303": [
+    0.0654304626514482,
+    0.21135748314702735
+   ],
+   "404": [
+    0.0433460791755691,
+    0.40394672157900374
+   ],
+   "505": [
+    0.06840907748376274,
+    0.1250840654187221
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_005",
+  "title": "Synaptic Plasticity Comparison",
+  "comparison": "fixed_vs_combined_rate",
+  "n_seeds": 6,
+  "same_sign": false,
+  "n_significant": 1,
+  "archived_seed42_significant": false,
+  "verdict": "seed_dependent",
+  "per_seed": {
+   "42": [
+    -0.0004967156406193995,
+    0.8562913790053629
+   ],
+   "101": [
+    0.0007496428715776521,
+    0.7309085843097178
+   ],
+   "202": [
+    -7.118813024160897e-05,
+    0.9760306486857743
+   ],
+   "303": [
+    0.007317268105167946,
+    0.00749123185233279
+   ],
+   "404": [
+    -0.0038970406605851188,
+    0.05457057923491121
+   ],
+   "505": [
+    0.0005939365599093166,
+    0.6188569627386161
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_006",
+  "title": "Neuromodulatory Dynamics",
+  "comparison": "glutamate_vs_gaba_activity",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 6,
+  "archived_seed42_significant": true,
+  "verdict": "robust",
+  "per_seed": {
+   "42": [
+    0.057791280529553624,
+    5.828747968696479e-05
+   ],
+   "101": [
+    0.06788637941185527,
+    2.782254179354401e-06
+   ],
+   "202": [
+    0.06738247133772834,
+    2.0191558166586256e-06
+   ],
+   "303": [
+    0.06245745449027473,
+    1.5083345730490624e-05
+   ],
+   "404": [
+    0.05742995841710097,
+    5.72632688075548e-05
+   ],
+   "505": [
+    0.06461645898697066,
+    6.032462020058559e-06
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_007",
+  "title": "Regional Specialisation",
+  "comparison": "cortex_vs_subcortical_activity",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 6,
+  "archived_seed42_significant": true,
+  "verdict": "robust",
+  "per_seed": {
+   "42": [
+    -0.004616204930310203,
+    3.4792268754856375e-12
+   ],
+   "101": [
+    -0.01153567184770872,
+    2.1369959677417416e-63
+   ],
+   "202": [
+    -0.008598408392814588,
+    1.7372491310264702e-36
+   ],
+   "303": [
+    -0.011854461263032232,
+    2.9380216573083192e-71
+   ],
+   "404": [
+    -0.017869371732119693,
+    2.7426869681744322e-132
+   ],
+   "505": [
+    -0.011737040320758202,
+    2.898346200161096e-71
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_008",
+  "title": "Multimodal Sensory Integration",
+  "comparison": "multimodal_vs_visual_association",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 6,
+  "archived_seed42_significant": true,
+  "verdict": "robust",
+  "per_seed": {
+   "42": [
+    0.05706901481151461,
+    0.0038064059227457324
+   ],
+   "101": [
+    0.05180120150788048,
+    0.007845483909893394
+   ],
+   "202": [
+    0.057066293096031395,
+    0.004443536233874841
+   ],
+   "303": [
+    0.063594560261513,
+    0.0010890815619346561
+   ],
+   "404": [
+    0.04987075334957414,
+    0.011687547781350963
+   ],
+   "505": [
+    0.04516521861834588,
+    0.021748546369963404
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_009",
+  "title": "Memory and Distributed Learning",
+  "comparison": "clean_vs_noisy_retrieval",
+  "n_seeds": 6,
+  "same_sign": false,
+  "n_significant": 0,
+  "archived_seed42_significant": false,
+  "verdict": "seed_dependent",
+  "per_seed": {
+   "42": [
+    0.035512089178926454,
+    0.4898441713790339
+   ],
+   "101": [
+    0.019451183874610978,
+    0.3451047704145222
+   ],
+   "202": [
+    -0.0010775368343504121,
+    0.9593960832122226
+   ],
+   "303": [
+    0.06777042011332068,
+    0.3528753557704567
+   ],
+   "404": [
+    0.014672808651312153,
+    0.5770671692303219
+   ],
+   "505": [
+    0.04999280674430595,
+    0.36198495303641687
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_010",
+  "title": "Developmental Connectivity (Synthetic)",
+  "comparison": "early_vs_late_modularity",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 6,
+  "archived_seed42_significant": true,
+  "verdict": "robust",
+  "per_seed": {
+   "42": [
+    0.041523277176880674,
+    0.004275592122629292
+   ],
+   "101": [
+    0.010891542578461977,
+    0.0234713215888708
+   ],
+   "202": [
+    0.012080957135169101,
+    0.021524005921316914
+   ],
+   "303": [
+    0.008110871673535386,
+    0.013767690306282398
+   ],
+   "404": [
+    0.03379773121599555,
+    0.007909811213175055
+   ],
+   "505": [
+    0.00757529426970921,
+    0.02167734372662093
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_012",
+  "title": "Sonapse 6-Channel Soma Ablation and Causal Role Dissociation",
+  "comparison": "intact_vs_fast_ablation",
+  "n_seeds": 6,
+  "same_sign": true,
+  "n_significant": 4,
+  "archived_seed42_significant": true,
+  "verdict": "consistent_direction_not_significant",
+  "per_seed": {
+   "42": [
+    0.009455426598127259,
+    0.01959884756308585
+   ],
+   "101": [
+    0.004020543046275027,
+    0.22330814458780707
+   ],
+   "202": [
+    0.01085889322218947,
+    0.002718583066394723
+   ],
+   "303": [
+    0.00623859887389161,
+    0.13586150939965355
+   ],
+   "404": [
+    0.005698375608645223,
+    0.048573393903847246
+   ],
+   "505": [
+    0.005119753760550877,
+    0.006406858836603124
+   ]
+  }
+ },
+ {
+  "experiment": "EXP_014",
+  "title": "Closed-Loop Virtual Cortical/Subcortical Stimulation (vDBS)",
+  "comparison": "unstimulated_vs_closed_loop",
+  "n_seeds": 6,
+  "same_sign": false,
+  "n_significant": 0,
+  "archived_seed42_significant": false,
+  "verdict": "seed_dependent",
+  "per_seed": {
+   "42": [
+    -0.0032514624018585847,
+    0.8863337139035207
+   ],
+   "101": [
+    -0.0039033781189267147,
+    0.8559223387369271
+   ],
+   "202": [
+    0.013459781981875474,
+    0.5218181549682929
+   ],
+   "303": [
+    0.028623417477630975,
+    0.16385291754877152
+   ],
+   "404": [
+    -0.0018931412290901228,
+    0.9350834578746442
+   ],
+   "505": [
+    -0.0007513216681631629,
+    0.9672589240857727
+   ]
+  }
+ }
+]
