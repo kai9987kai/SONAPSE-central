@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=3000)
     ap.add_argument("--exclude", default="", help="comma list of repo-relative dirs NOT copied (e.g. archived checkpoints) so state is regenerated")
+    ap.add_argument("--extra-files", default="", help="comma list of repo-relative output files outside --results to hash and keep")
     ap.add_argument("args", nargs="*")
     a = ap.parse_args()
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=a.repo, text=True).strip()
@@ -55,6 +56,8 @@ def main():
 
     shutil.copytree(a.repo, run_dir, ignore=ignore)
     stale = run_dir / a.results
+    if stale.resolve() == run_dir.resolve():
+        raise SystemExit("--results must be a subdirectory of the repository, never its root")
     if stale.exists():
         shutil.rmtree(stale)
     t0 = time.perf_counter()
@@ -86,6 +89,10 @@ def main():
                         for k in COUNTER_KEYS:
                             if isinstance(node.get(k), (int, float)) and not isinstance(node.get(k), bool) and ("seed" in node or "arm" in node):
                                 counters.append(dict(file=rel, path=p, key=k, value=node[k], seed=node.get("seed"), arm=node.get("arm")))
+    for rel in [x for x in a.extra_files.split(",") if x]:
+        f = run_dir / rel
+        if f.is_file():
+            files[rel] = dict(sha256=hashlib.sha256(f.read_bytes()).hexdigest(), bytes=f.stat().st_size)
     receipt = dict(repository_revision=rev, excluded_from_copy=excluded, script=a.script or f"-m {a.module}", args=a.args, returncode=proc.returncode, wall_seconds=wall,
                    stdout_tail=proc.stdout[-6000:], stderr_tail=proc.stderr[-3000:], result_files=files,
                    native_counters=counters, native_counter_status="found" if counters else "absent_in_native_rows")
