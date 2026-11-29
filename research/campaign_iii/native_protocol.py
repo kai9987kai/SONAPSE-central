@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=3000)
     ap.add_argument("--exclude", default="", help="comma list of repo-relative dirs NOT copied (e.g. archived checkpoints) so state is regenerated")
+    ap.add_argument("--interpreter", default="", help="run the script with this executable (e.g. node) instead of Python")
     ap.add_argument("--extra-files", default="", help="comma list of repo-relative output files outside --results to hash and keep")
     ap.add_argument("args", nargs="*")
     a = ap.parse_args()
@@ -68,7 +69,7 @@ def main():
     if a.module:
         cmd = [sys.executable, "-m", a.module]
     else:
-        cmd = [sys.executable, a.script]
+        cmd = [shutil.which(a.interpreter) or a.interpreter, a.script] if a.interpreter else [sys.executable, a.script]
     proc = subprocess.run([*cmd, *[x for x in a.args if x != "--"]], cwd=run_dir, capture_output=True,
                           text=True, timeout=a.timeout, env=env)
     wall = time.perf_counter() - t0
