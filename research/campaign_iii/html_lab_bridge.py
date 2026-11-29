@@ -62,7 +62,9 @@ def main():
             page.evaluate("(s) => { const el = document.getElementById('seed') || document.querySelector('[id*=seed]'); if (el) { el.value = s; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); } }", str(a.seed))
             out = {}
             for btn, status, rows in (("replicateBtn", "repStatus", "repRows"), ("topologyAssayBtn", "topoStatus", "topoRows")):
-                page.click(f"#{btn}")
+                # The assay buttons live on a hidden tab; invoke the button's own click handler directly.
+                page.evaluate(f"() => document.getElementById('{btn}').click()")
+                page.wait_for_timeout(500)
                 page.wait_for_function(f"() => !document.getElementById('{btn}').disabled", timeout=a.timeout * 1000)
                 out[btn] = page.evaluate(f"""() => ({{status: document.getElementById('{status}').innerText,
                     rows: [...document.querySelectorAll('#{rows} tr')].map(tr => [...tr.cells].map(c => c.innerText))}})""")
