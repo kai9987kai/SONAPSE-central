@@ -1,0 +1,25 @@
+{
+  "records": 1891,
+  "recorded_total": 191641,
+  "native_verified_total": 183150,
+  "by_class": {
+    "defaulted_placeholder_native_steps": 0,
+    "defaulted_placeholder_recorded_steps": 61,
+    "defaulted_placeholder_records": 61,
+    "failed_native_steps": 0,
+    "failed_recorded_steps": 0,
+    "failed_records": 61,
+    "historical_document_value_native_steps": 0,
+    "historical_document_value_recorded_steps": 0,
+    "historical_document_value_records": 14,
+    "nexus_loop_native_steps": 183150,
+    "nexus_loop_recorded_steps": 183150,
+    "nexus_loop_records": 216,
+    "none_native_steps": 0,
+    "none_recorded_steps": 0,
+    "none_records": 1523,
+    "requested_value_override_native_steps": 0,
+    "requested_value_override_recorded_steps": 8430,
+    "requested_value_override_records": 16
+  }
+}

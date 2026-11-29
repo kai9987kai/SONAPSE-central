@@ -1,0 +1,29 @@
+{
+ "discovered": 266,
+ "relevant": 173,
+ "by_disposition": {
+  "pending_inspection": 21,
+  "visualisation_tool": 41,
+  "deterministic_simulation": 51,
+  "shared_research": 15,
+  "analysis_instrument": 5,
+  "related_research": 21,
+  "core_research": 19
+ },
+ "by_execution_status": {
+  "training_not_applicable_or_unverified_eligibility": 65,
+  "blocked_with_documented_reason": 31,
+  "further_scientific_execution_required": 66,
+  "scientific_pilot_only": 3,
+  "scientific_execution_complete": 8
+ },
+ "by_historical_status": {
+  "no_historical_data_recorded": 78,
+  "historical_research_recovered": 56,
+  "historical_inspection_missing": 39
+ },
+ "with_audit_blocker": 77,
+ "with_genuine_runs": 11,
+ "independently_replicated": 5,
+ "eligible_pending_review": 107
+}

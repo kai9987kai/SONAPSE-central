@@ -1,0 +1,803 @@
+{
+  "summary": {
+    "repo": "Kai9987kai/NEXUS-CROSSRESEARCH",
+    "remote_path": "campaign_ii/interpretation",
+    "commit": "89d5058b9cb380edfbd7d860d8204d8588b39890",
+    "compared": 79,
+    "matched": 79,
+    "mismatched": [],
+    "local_only": [
+      "publication-receipts.json"
+    ],
+    "remote_only": []
+  },
+  "files": [
+    {
+      "path": "3578beb4e21f43c1-1ddb700c6046.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "cc8fcec6b2b6e933db7a7cb65023f2f893a4259e1f0ee6a7999f2f3033d34c8f",
+      "method": "git_blob_sha1",
+      "local_blob": "89dc8d992ad4ca64ad310b4866a11f0d09f9f71e",
+      "remote": "89dc8d992ad4ca64ad310b4866a11f0d09f9f71e",
+      "match": true
+    },
+    {
+      "path": "ARCHITECTURAL_FAILURES_AND_LIMITATIONS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "9b00667668b2e5e549896f84bec36b87996e6ddda21d89d9c978699c02539a70",
+      "method": "git_blob_sha1",
+      "local_blob": "95a6b50f9586c042f85280d8b2b8f6bd3ad6786d",
+      "remote": "95a6b50f9586c042f85280d8b2b8f6bd3ad6786d",
+      "match": true
+    },
+    {
+      "path": "BEST_SUPPORTED_MECHANISMS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "72dd09986b664afc531afe925dbc6e173f9ede4529d93063ec21ca0d7d77837e",
+      "method": "git_blob_sha1",
+      "local_blob": "6c1610f66cd735715f3f68967b6f1c288b45be85",
+      "remote": "6c1610f66cd735715f3f68967b6f1c288b45be85",
+      "match": true
+    },
+    {
+      "path": "CAMPAIGN_II_SCIENTIFIC_ANALYSIS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "7802a61ab4c9b0233a22eedbcc9580f9f67052277648a8f13bda4688d06212ef",
+      "method": "git_blob_sha1",
+      "local_blob": "0bfbe8670347c9385908a93c0f221822b47f19b7",
+      "remote": "0bfbe8670347c9385908a93c0f221822b47f19b7",
+      "match": true
+    },
+    {
+      "path": "CROSS_ARCHITECTURE_COMPATIBILITY.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "da41008052854ab4f31943afebbd15c07674d016debff62de2239e9a04c47832",
+      "method": "git_blob_sha1",
+      "local_blob": "a5d8e078619efbccebf8b2a4610a5ebd9122baf1",
+      "remote": "a5d8e078619efbccebf8b2a4610a5ebd9122baf1",
+      "match": true
+    },
+    {
+      "path": "HISTORICAL_DISCOVERIES_WORTH_REVISITING.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "0d90b87ebe97b2ac4b4373cc90cc7185a3b91161744a21d3cc1d0edac0c3bf68",
+      "method": "git_blob_sha1",
+      "local_blob": "d05ffd6a943eb46a1057dbb62aacba3290f5357a",
+      "remote": "d05ffd6a943eb46a1057dbb62aacba3290f5357a",
+      "match": true
+    },
+    {
+      "path": "NEXT_GENERATION_RESEARCH_HYPOTHESES.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "90832db3fa05b8f452275bb78f79650dcb32778deb1d2a5d8c9af8ae9a8501d3",
+      "method": "git_blob_sha1",
+      "local_blob": "b7c3faa24d08a3281e986259ec9607e3efd6771a",
+      "remote": "b7c3faa24d08a3281e986259ec9607e3efd6771a",
+      "match": true
+    },
+    {
+      "path": "OMNIS_PRIME_EVIDENCE_SYNTHESIS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "ce374a7075ae81a83788391b13631318fdc9ea379616f1e73e03ecbe67ea024d",
+      "method": "git_blob_sha1",
+      "local_blob": "b0288e7ee882591195cd84abfb668c3c784b5c2e",
+      "remote": "b0288e7ee882591195cd84abfb668c3c784b5c2e",
+      "match": true
+    },
+    {
+      "path": "PROPOSED_ARCHITECTURAL_IMPROVEMENTS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "ec29f5b7d5f1776ea1376b8c6931a63e7260311cfdaeb220ff16c43fcfe9dfcd",
+      "method": "git_blob_sha1",
+      "local_blob": "3e91e9015ccbc11ca02b8c7175a1677bce294d98",
+      "remote": "3e91e9015ccbc11ca02b8c7175a1677bce294d98",
+      "match": true
+    },
+    {
+      "path": "RECEIPT.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "eb9b08db01e49fbc558c84fabd3f7004ff7c44c512ee8a1c9681b952ff5a5eda",
+      "method": "git_blob_sha1",
+      "local_blob": "081c63ef835ca0c582d85a137aa982eeba58aac6",
+      "remote": "081c63ef835ca0c582d85a137aa982eeba58aac6",
+      "match": true
+    },
+    {
+      "path": "SONAPSE_COLLECTIVE_FINDINGS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "b6001ddc19662eeba165b75c77488a372fa995f97c5f9a444c9cf287b482d053",
+      "method": "git_blob_sha1",
+      "local_blob": "cf73241a8310c4fab840af74787598bf864f4fa6",
+      "remote": "cf73241a8310c4fab840af74787598bf864f4fa6",
+      "match": true
+    },
+    {
+      "path": "SUPERMIX_COLLECTIVE_FINDINGS.md",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "fdef2286a620e4bfaa61a636bd28832355b86b946215764b13352960cd1eff6b",
+      "method": "git_blob_sha1",
+      "local_blob": "a897c490842b491124f31cbc60705d2864ced662",
+      "remote": "a897c490842b491124f31cbc60705d2864ced662",
+      "match": true
+    },
+    {
+      "path": "aura-receipt.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "25fc6d353f9fc27ee6448f9a3b2abdf0e7f05de4a09efdc728d10e4ea1f53b68",
+      "method": "git_blob_sha1",
+      "local_blob": "506218adb1dc70366ecf528cf2d05e6fdddf94b3",
+      "remote": "506218adb1dc70366ecf528cf2d05e6fdddf94b3",
+      "match": true
+    },
+    {
+      "path": "budget-source.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "49b61c26be59eeb44dc6ed2d3259dbbe98b4bcb9121653a940d6839be044aad0",
+      "method": "git_blob_sha1",
+      "local_blob": "ca7bf7790b3e95c669740890797c581a671d859e",
+      "remote": "ca7bf7790b3e95c669740890797c581a671d859e",
+      "match": true
+    },
+    {
+      "path": "campaigns.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "814fd6055d93e5e6fddb1b7cb1895ae1f79f7e5cda3c40adddc12ae000bb4257",
+      "method": "lfs_sha256",
+      "remote": "814fd6055d93e5e6fddb1b7cb1895ae1f79f7e5cda3c40adddc12ae000bb4257",
+      "match": true
+    },
+    {
+      "path": "checkpoint-selection.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "ca9930b03cae117667ad69c7d109efab2fe322ed61a3e0623a52cb6e5aff6463",
+      "method": "git_blob_sha1",
+      "local_blob": "c4e1cca2e6d7966710289cc1d482d87cdf442712",
+      "remote": "c4e1cca2e6d7966710289cc1d482d87cdf442712",
+      "match": true
+    },
+    {
+      "path": "checkpoints.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "8518a83db635c8bcd9556c66bf88b07ba926ae45250092cae17d5b6909919e7e",
+      "method": "lfs_sha256",
+      "remote": "8518a83db635c8bcd9556c66bf88b07ba926ae45250092cae17d5b6909919e7e",
+      "match": true
+    },
+    {
+      "path": "chimera-receipt.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "14a8e2352481c92b9d837947c85142a8bb5d0fb0367cbe0b598343ec7826c6df",
+      "method": "git_blob_sha1",
+      "local_blob": "23f4a533aa8ab5ec16d1db1ff56f58598d7a1b85",
+      "remote": "23f4a533aa8ab5ec16d1db1ff56f58598d7a1b85",
+      "match": true
+    },
+    {
+      "path": "evidence-revision.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "17066263b4782cfd8ad46978f8195d13aa334943355de8a5b262c36ed193f096",
+      "method": "git_blob_sha1",
+      "local_blob": "7423ff35d3e2be05b84e65bc25bf421e086add56",
+      "remote": "7423ff35d3e2be05b84e65bc25bf421e086add56",
+      "match": true
+    },
+    {
+      "path": "failures.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "0e44474e86fb2c94bde7eeec5a0f414daecc7dfc237774e7aeba90787aa3449b",
+      "method": "lfs_sha256",
+      "remote": "0e44474e86fb2c94bde7eeec5a0f414daecc7dfc237774e7aeba90787aa3449b",
+      "match": true
+    },
+    {
+      "path": "followup-manifests.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "538a08c4432512f03e4b57bfa9b3e4f2891f9c88a740abcf351757decd46bb13",
+      "method": "git_blob_sha1",
+      "local_blob": "64ec455a9ed713f2eba4161d978b538b6b561729",
+      "remote": "64ec455a9ed713f2eba4161d978b538b6b561729",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83001.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "579b96dfb141be202feaca4bebb1f426122e4531725b92619f21893d8b783804",
+      "method": "git_blob_sha1",
+      "local_blob": "2ba68d781a01f26daf1dd137f513dd3c27ff5920",
+      "remote": "2ba68d781a01f26daf1dd137f513dd3c27ff5920",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83002.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "8284cb85f26ed44a4028b76c381444c5f57eb673a5cbb7614ae072b05e6cd077",
+      "method": "git_blob_sha1",
+      "local_blob": "6a969e2dae13426432519d4cfcdd1ccb2f67b831",
+      "remote": "6a969e2dae13426432519d4cfcdd1ccb2f67b831",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83003.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "62f74547d772d1627b41b99d7bf60f83f3d1cb9928dd7401764456d45b0d7a88",
+      "method": "git_blob_sha1",
+      "local_blob": "0864b18ab89b12a6f5783e854462521452a6247b",
+      "remote": "0864b18ab89b12a6f5783e854462521452a6247b",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83004.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "6962b745753467ced6004b4bf4f750d907f176601477e647c9032c1bd7edfb01",
+      "method": "git_blob_sha1",
+      "local_blob": "eb3db7c396c9a2016ba6d295107c87bb547f2118",
+      "remote": "eb3db7c396c9a2016ba6d295107c87bb547f2118",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83005.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "aec698d9e5a48b2cb88727dcee0f2b97f783fbfa68bc0088d25a719c9b788308",
+      "method": "git_blob_sha1",
+      "local_blob": "482929008f618b455cc3986a131046122c326987",
+      "remote": "482929008f618b455cc3986a131046122c326987",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83006.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "e39299e8d641490d6ae9c6856a1a51b665711877a8c19ed7dc1ee1d91326aca6",
+      "method": "git_blob_sha1",
+      "local_blob": "769b911a2c6b7955978ffed7c3b4809c1037a9fe",
+      "remote": "769b911a2c6b7955978ffed7c3b4809c1037a9fe",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83007.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "baed982a4d71b6616a6fbf1c747a89f3e677afd8645d1e52c211927aee7fdd0b",
+      "method": "git_blob_sha1",
+      "local_blob": "03e62d7b53e9b7a5fb70872f941493eb839d6c4a",
+      "remote": "03e62d7b53e9b7a5fb70872f941493eb839d6c4a",
+      "match": true
+    },
+    {
+      "path": "followup/c3_subgraph_83008.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "93cedb4f812e9a4bf70aae702af38733730846a0bc8b9c78195279466395d0ca",
+      "method": "git_blob_sha1",
+      "local_blob": "d0b06df6acb9efcffe1d43c5f88b1ccb0f4905ab",
+      "remote": "d0b06df6acb9efcffe1d43c5f88b1ccb0f4905ab",
+      "match": true
+    },
+    {
+      "path": "historical-file-index.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "67e53e0cbd2f79c8323555655b3d9892ab1ffc02f93f5447703b3711d0673d83",
+      "method": "lfs_sha256",
+      "remote": "67e53e0cbd2f79c8323555655b3d9892ab1ffc02f93f5447703b3711d0673d83",
+      "match": true
+    },
+    {
+      "path": "learning-curves.png",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "49462fc3170b882cbf31010c751bd30f602dc57cfd675f1373a09e63bccb042a",
+      "method": "lfs_sha256",
+      "remote": "49462fc3170b882cbf31010c751bd30f602dc57cfd675f1373a09e63bccb042a",
+      "match": true
+    },
+    {
+      "path": "learning_curves.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "2b05ba6bfdedb489e78dd06b79a200e1bc165d179782f43e1e756b30ea0d414b",
+      "method": "lfs_sha256",
+      "remote": "2b05ba6bfdedb489e78dd06b79a200e1bc165d179782f43e1e756b30ea0d414b",
+      "match": true
+    },
+    {
+      "path": "manifests.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "cea67970494ce69b2dbe4d200883878d55806442e8458711904cbb4babae28c0",
+      "method": "lfs_sha256",
+      "remote": "cea67970494ce69b2dbe4d200883878d55806442e8458711904cbb4babae28c0",
+      "match": true
+    },
+    {
+      "path": "oneiris-tensors.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "be687d40d550ed0f2e97463a00d3bcd1debe57c76475959c762ff24dfb9974cd",
+      "method": "git_blob_sha1",
+      "local_blob": "e8ad6c573ce95b9eb26413e69501fb563dd1bfb1",
+      "remote": "e8ad6c573ce95b9eb26413e69501fb563dd1bfb1",
+      "match": true
+    },
+    {
+      "path": "paired-effects.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "3f2d2eefa75c178d62d2b6ea8efdd5773025fa538a2d51fbf25c6c882bc8d206",
+      "method": "git_blob_sha1",
+      "local_blob": "392da8e78aa5434cbbc1ef9085e1c1f17631cd50",
+      "remote": "392da8e78aa5434cbbc1ef9085e1c1f17631cd50",
+      "match": true
+    },
+    {
+      "path": "portfolio-coverage.csv",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "cd1b6c245f5605ed28be92643a295d14904db9b4d7b4ab840c6db271737d6e3c",
+      "method": "git_blob_sha1",
+      "local_blob": "6ef8c6be104277bf44205a1bf1809c2b7a9a6e81",
+      "remote": "6ef8c6be104277bf44205a1bf1809c2b7a9a6e81",
+      "match": true
+    },
+    {
+      "path": "protocol-accounting.csv",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "b46df62a4c34c97601cf9984f9da122b8e0a247ce65d3d096c95050b6ba7eaa5",
+      "method": "git_blob_sha1",
+      "local_blob": "a61281a77f4de045ef98b62cf2cbcfd354980075",
+      "remote": "a61281a77f4de045ef98b62cf2cbcfd354980075",
+      "match": true
+    },
+    {
+      "path": "publication-receipts.json",
+      "in_remote": false,
+      "in_local": true
+    },
+    {
+      "path": "router-effects.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "2c4c3ed98e2a60e25e2656c9c5197142c938960acb770bb0ed14f669654e5f2b",
+      "method": "git_blob_sha1",
+      "local_blob": "dc955b5ca9005db8dc305d25e8a039e23acc988b",
+      "remote": "dc955b5ca9005db8dc305d25e8a039e23acc988b",
+      "match": true
+    },
+    {
+      "path": "router-manifests.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "0fac0fe4d1b7387bcd5a34065a2d704f648ebccf1ef336cfca1707742c3195e7",
+      "method": "git_blob_sha1",
+      "local_blob": "6778b12522191c45a8f797d34e9cd18fe6dd6452",
+      "remote": "6778b12522191c45a8f797d34e9cd18fe6dd6452",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84001.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "16880d53299cc8e2245ad240f32283ab7d6dbab4fe4b3761674ef41cde917e8d",
+      "method": "git_blob_sha1",
+      "local_blob": "81a0f189540d765724c8cbee489752aa3b79af9b",
+      "remote": "81a0f189540d765724c8cbee489752aa3b79af9b",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84002.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "bcb81f01fc45a0ba88611e137da292cff53a0f8fc7b1b378e6beede2202a40a8",
+      "method": "git_blob_sha1",
+      "local_blob": "7ea723af96ee5cbe0ce0aaf00d6b28d869bfd61d",
+      "remote": "7ea723af96ee5cbe0ce0aaf00d6b28d869bfd61d",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84003.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "0f14747dbb6e2f58ea05949c73fea9551c50a774887681120311ce739aff1d13",
+      "method": "git_blob_sha1",
+      "local_blob": "962cdeae9d049fc9c87dfdf3638bc02ef27675f9",
+      "remote": "962cdeae9d049fc9c87dfdf3638bc02ef27675f9",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84004.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "33b83a08bdc8d4918335bc809d999718b4666b8c185191107390be9ffad41b45",
+      "method": "git_blob_sha1",
+      "local_blob": "f27a02866430b118e196c5d912c193acaa7b0408",
+      "remote": "f27a02866430b118e196c5d912c193acaa7b0408",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84005.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "557892e9651800ac49d17dc8010af16847399bd6294d8ed7dcace1f698ee38b3",
+      "method": "git_blob_sha1",
+      "local_blob": "ec619cfc37f53280a2202259ab90e471e343575c",
+      "remote": "ec619cfc37f53280a2202259ab90e471e343575c",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84006.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "68e579e25f36ebc5d72f66e2a07502e36a81909b8a9c0751f83fca437576dc09",
+      "method": "git_blob_sha1",
+      "local_blob": "ff12fd23a41bead379cfb352ba74023d7ad1d44e",
+      "remote": "ff12fd23a41bead379cfb352ba74023d7ad1d44e",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84007.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "acf3f74a6945a3e75b11316e77c8428c941db670eccf727ed38b1ffd625a570f",
+      "method": "git_blob_sha1",
+      "local_blob": "fc246a5b1cd5aa8d00bb65f2aafae9810364b419",
+      "remote": "fc246a5b1cd5aa8d00bb65f2aafae9810364b419",
+      "match": true
+    },
+    {
+      "path": "router_followup/c3_router_84008.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "1ae748e8119115311e8ad8ebe76211c09d35b18b8bf9814ef7b0d32424de1b52",
+      "method": "git_blob_sha1",
+      "local_blob": "f4bcb94da594fbd1881e0decea5408edc535ff6f",
+      "remote": "f4bcb94da594fbd1881e0decea5408edc535ff6f",
+      "match": true
+    },
+    {
+      "path": "run-ledger.csv",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "e7c5a16498c5d4432e35ff6e3e6cf4051582e267afdd3f88050a7f7b507cace6",
+      "method": "git_blob_sha1",
+      "local_blob": "baeeb99a57a543d3bcdce60f5a7f0ce1920beb1d",
+      "remote": "baeeb99a57a543d3bcdce60f5a7f0ce1920beb1d",
+      "match": true
+    },
+    {
+      "path": "source_tables.json.gz",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "3ee2331b1f9d1190bb640404ac485f83da38ae77e213a67458067a2b42b2d112",
+      "method": "lfs_sha256",
+      "remote": "3ee2331b1f9d1190bb640404ac485f83da38ae77e213a67458067a2b42b2d112",
+      "match": true
+    },
+    {
+      "path": "sources/COUNTERFORM-paired_delta_summary.csv",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "b2bce1ae33a47976d317c0dd030059b416b8b151e2a4c278af6a8c86e486554f",
+      "method": "git_blob_sha1",
+      "local_blob": "fc9e352fbb883191846b4a9a5e8b5fa896b235c2",
+      "remote": "fc9e352fbb883191846b4a9a5e8b5fa896b235c2",
+      "match": true
+    },
+    {
+      "path": "sources/NEUROGRAFT-final-report.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "e53e720181231162ea27fb0fcc7656fb1efae7782c41327ea6b3c3951f3e7598",
+      "method": "git_blob_sha1",
+      "local_blob": "067d845725c2289fc547ae30ce95edbfc3d4195b",
+      "remote": "067d845725c2289fc547ae30ce95edbfc3d4195b",
+      "match": true
+    },
+    {
+      "path": "sources/SONAPSE-ONEIRIS-PAPER.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "efd75e3e73098a1e445fc6c6030b3d8c4c391f481407d486be4174eed415a85e",
+      "method": "git_blob_sha1",
+      "local_blob": "a9fb6015ebd406c529e79b35129fbfd122646005",
+      "remote": "a9fb6015ebd406c529e79b35129fbfd122646005",
+      "match": true
+    },
+    {
+      "path": "sources/SONAPSE-RECURSION-BENCHMARKS.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "9292a37bf736ebb78a2a6c4d3fba8834cb29078b4053027e309a9cb2d1baca20",
+      "method": "git_blob_sha1",
+      "local_blob": "4fb71abc9b3e1f5ef4216fe6ef44c10249e720bc",
+      "remote": "4fb71abc9b3e1f5ef4216fe6ef44c10249e720bc",
+      "match": true
+    },
+    {
+      "path": "sources/SONAPSE-RECURSION-comparison.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "ebe40d9511d8f5eb705a9e19d4e4313e9d5ba1e9b4de760d6f0565cf6dae6bb2",
+      "method": "git_blob_sha1",
+      "local_blob": "7701ea36fcbd5d71c51f17cbcd54496579ba82fc",
+      "remote": "7701ea36fcbd5d71c51f17cbcd54496579ba82fc",
+      "match": true
+    },
+    {
+      "path": "sources/SONAPSE-SPECTRA-PAPER.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "2f875e00d5e4e622a6f0d1e95783899c9f2a7e22ccfedb1121d8e10bcf809992",
+      "method": "git_blob_sha1",
+      "local_blob": "c39923171f47c92398aed616497c62b4acdd5fb5",
+      "remote": "c39923171f47c92398aed616497c62b4acdd5fb5",
+      "match": true
+    },
+    {
+      "path": "sources/SONAPSE-SPECTRA-primary_summary.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "690c9fee72cb682b45d98b1c6b4f9b39b2099b4a40921b9947b53a0aca0b8024",
+      "method": "git_blob_sha1",
+      "local_blob": "dbed8c8dda2ec23d1968fcac848519b2b9dc3a3e",
+      "remote": "dbed8c8dda2ec23d1968fcac848519b2b9dc3a3e",
+      "match": true
+    },
+    {
+      "path": "sources/SONAPSE-SYMBIOSIS-PAPER.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "7c26be045db841003edbbfd8062f9d2a9dc3869cff0f9d238453e1c9ae941908",
+      "method": "git_blob_sha1",
+      "local_blob": "7420dcf245e9100255e55ee0501b8a2d48c95393",
+      "remote": "7420dcf245e9100255e55ee0501b8a2d48c95393",
+      "match": true
+    },
+    {
+      "path": "sources/STUDY_IIA_SONAPSE_MEMORY_REPAIR.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "e05f66c45e5a7b9d6d31603141ec40f21918a9f3e3aa5658519ba07946273e9d",
+      "method": "git_blob_sha1",
+      "local_blob": "b2ce1efcd30c4323c098c82621d4545bdd146b13",
+      "remote": "b2ce1efcd30c4323c098c82621d4545bdd146b13",
+      "match": true
+    },
+    {
+      "path": "sources/STUDY_IIB_SUPERMIX_SPECIALIST_INTELLIGENCE.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "01eeaa4ef9e1bd6e2679c00ccc5db8e1ab09178043bc6d4f872bc7ab6dabda2e",
+      "method": "git_blob_sha1",
+      "local_blob": "e2f6a8710db04a08c0d2010fcb24304aae9063e3",
+      "remote": "e2f6a8710db04a08c0d2010fcb24304aae9063e3",
+      "match": true
+    },
+    {
+      "path": "sources/STUDY_IIC_ADAPTIVE_PROTOTYPE_MOE.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "cc91450c7bc83053ffa02f4dfe42d85cd4c51026b2607250654b08f2ec832676",
+      "method": "git_blob_sha1",
+      "local_blob": "98c06263f4a4c36a620d61f7d606b41f4588b58c",
+      "remote": "98c06263f4a4c36a620d61f7d606b41f4588b58c",
+      "match": true
+    },
+    {
+      "path": "sources/SUPERMIX-ANTIPODE-primary_summary.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "1712cd4172682a30f6d0931638e8a6074395299654642e5172d289f3f5451e1d",
+      "method": "git_blob_sha1",
+      "local_blob": "05404b0525b2108948145a42e23607b563a2bf1c",
+      "remote": "05404b0525b2108948145a42e23607b563a2bf1c",
+      "match": true
+    },
+    {
+      "path": "sources/Sonapse-LAB-2026-11-06-integrated-planning-summary.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "2e145db2d5e0cfcc3e163780ed99ed5a2c064f00a795a83b67a7f9f62d4d643b",
+      "method": "git_blob_sha1",
+      "local_blob": "8388868d58ec45e854c27e2f57bec161a72f2bb9",
+      "remote": "8388868d58ec45e854c27e2f57bec161a72f2bb9",
+      "match": true
+    },
+    {
+      "path": "sources/Supermix-Aether-results.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "c810faf9a5cc3825e1a0691bb16c1d036b15ec47b4b71cc5b551dfc7da4164b4",
+      "method": "git_blob_sha1",
+      "local_blob": "0e018c2633f097c9168f129c86b19c948fb595c5",
+      "remote": "0e018c2633f097c9168f129c86b19c948fb595c5",
+      "match": true
+    },
+    {
+      "path": "sources/Supermix-Tether-summary.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "591b2b57fc26bc1690925b19316a2a56496f7b7b267b7a2019015757d09313bd",
+      "method": "git_blob_sha1",
+      "local_blob": "1fb0a56cd71fe56c3fd1949a75ba60e2cd74aecc",
+      "remote": "1fb0a56cd71fe56c3fd1949a75ba60e2cd74aecc",
+      "match": true
+    },
+    {
+      "path": "sources/Supermix-benchmark_results.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "182b82d1dcd44d5e73a5c35780a3cde1f3e35daeba45b949fe55f5f5c77adc52",
+      "method": "git_blob_sha1",
+      "local_blob": "f61dac2455fa9f93e8ec3fbde88ace7df80ffda8",
+      "remote": "f61dac2455fa9f93e8ec3fbde88ace7df80ffda8",
+      "match": true
+    },
+    {
+      "path": "sources/adapter-source.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "fd6f92d347d947b69b17ede00692b6bf19883f03fadd7a433175e3798b815845",
+      "method": "git_blob_sha1",
+      "local_blob": "c9872eabbccc677be40893dc076669f987b9b927",
+      "remote": "c9872eabbccc677be40893dc076669f987b9b927",
+      "match": true
+    },
+    {
+      "path": "sources/c2_long_SONAPSE-SPECTRA_101-experiment_manifest.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "f053d8a218527440b4991b7c34f6bdc7e9fd1395499b59d047e6de20208298bc",
+      "method": "git_blob_sha1",
+      "local_blob": "6adb865c1267bf346e27e299d5417047c00ef173",
+      "remote": "6adb865c1267bf346e27e299d5417047c00ef173",
+      "match": true
+    },
+    {
+      "path": "sources/c2_long_SONAPSE-SPECTRA_101_a135f.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "16b2dabe50d160b603953a2fd40a40a4bb30d77d63e493ef0a29f90b711ead90",
+      "method": "git_blob_sha1",
+      "local_blob": "0c9262530504d0f45f42336a3210f2ed5aca7cb9",
+      "remote": "0c9262530504d0f45f42336a3210f2ed5aca7cb9",
+      "match": true
+    },
+    {
+      "path": "sources/c2_long_SONAPSE-SPECTRA_202_ff435.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "fed1620c70a8cac85ddddbb5a39014301e185e71096e09be9c96152dea71ec36",
+      "method": "git_blob_sha1",
+      "local_blob": "51c26002d5d5d30ae20b7ffac94ecf0b930f9631",
+      "remote": "51c26002d5d5d30ae20b7ffac94ecf0b930f9631",
+      "match": true
+    },
+    {
+      "path": "sources/c2_long_SONAPSE-SYMBIOSIS_11-experiment_budgets.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "190cb5c8ac2f958220b26b70a13f358d956796e334f2240abd82fd917be73438",
+      "method": "git_blob_sha1",
+      "local_blob": "dddb0cfce93fc2139167f8726c3a2a3e5a3b5a2a",
+      "remote": "dddb0cfce93fc2139167f8726c3a2a3e5a3b5a2a",
+      "match": true
+    },
+    {
+      "path": "sources/c2_long_SONAPSE-SYMBIOSIS_11_09e1f.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "2279ae54bebbe14c0403c601f088d131f3e8185ba66a2047aa6513c66f0ad04d",
+      "method": "git_blob_sha1",
+      "local_blob": "bcc40332da44b577c9a67ffd95f4d439db7b7ee0",
+      "remote": "bcc40332da44b577c9a67ffd95f4d439db7b7ee0",
+      "match": true
+    },
+    {
+      "path": "sources/campaign2_adaptive_and_originals.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "7eff5f1ae83dee91824a4fb212ec0405a95a0d27609af2b03971e9b066c67220",
+      "method": "git_blob_sha1",
+      "local_blob": "ef6523f2cd38fce4b07493bd9d110cef1307d829",
+      "remote": "ef6523f2cd38fce4b07493bd9d110cef1307d829",
+      "match": true
+    },
+    {
+      "path": "sources/campaign2_studies.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "05612c5af995c9c6a533938c40048aa2728749507ec488805dae45fc58d36aca",
+      "method": "git_blob_sha1",
+      "local_blob": "0fafb0fbc385e4f61e3748b37bf70f2356a9606d",
+      "remote": "0fafb0fbc385e4f61e3748b37bf70f2356a9606d",
+      "match": true
+    },
+    {
+      "path": "sources/launch_campaign2_queue.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "7fc9be15b18ab8a5efe35fb504bed182d658f28a036c1783db83cdcc64c626f5",
+      "method": "git_blob_sha1",
+      "local_blob": "787bb611e23bd580f38534e20527dcfad960d295",
+      "remote": "787bb611e23bd580f38534e20527dcfad960d295",
+      "match": true
+    },
+    {
+      "path": "sources/nexus.yaml.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "3fdbf852a9163fe4cf3b505b07e712d233c37c911254e3779beb745602595955",
+      "method": "git_blob_sha1",
+      "local_blob": "41a667cd8a41a9406e1c6a9e587279b2b79991de",
+      "remote": "41a667cd8a41a9406e1c6a9e587279b2b79991de",
+      "match": true
+    },
+    {
+      "path": "sources/router_shift.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "222be7f21c6b8cdeecb31b76dfbad421a7c99ab8c2c3b846168c77ebc0e5bb47",
+      "method": "git_blob_sha1",
+      "local_blob": "59ee2cc09991e8dc32a39df13fdc406d04f714e8",
+      "remote": "59ee2cc09991e8dc32a39df13fdc406d04f714e8",
+      "match": true
+    },
+    {
+      "path": "sources/sonapse-evo-summary.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "dc73fda9aa5c17eda48b56b6eb1db298b5d32df9890f0c3b3029cf043305a303",
+      "method": "git_blob_sha1",
+      "local_blob": "acf2f763f3cf71e2ea205de65b4e88691366cc18",
+      "remote": "acf2f763f3cf71e2ea205de65b4e88691366cc18",
+      "match": true
+    },
+    {
+      "path": "sources/subgraph_ablation.py.txt",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "a650b90ad6cdbfd55a86f92451eb99cccbda9aae3216ae1febda9e3721b63edf",
+      "method": "git_blob_sha1",
+      "local_blob": "52a827394bbe5ec709335c0b856633f380d60885",
+      "remote": "52a827394bbe5ec709335c0b856633f380d60885",
+      "match": true
+    },
+    {
+      "path": "sources/supermix-archimedes-generalisation_results.json",
+      "in_remote": true,
+      "in_local": true,
+      "sha256": "7b4e3d16934e830274fcbd7898c678092e5d551ecf177b934874fcb5a5acdce8",
+      "method": "git_blob_sha1",
+      "local_blob": "f9972943f169d9012866afa4420d2906abacec17",
+      "remote": "f9972943f169d9012866afa4420d2906abacec17",
+      "match": true
+    }
+  ]
+}
