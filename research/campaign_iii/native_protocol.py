@@ -60,8 +60,9 @@ def main():
     t0 = time.perf_counter()
     import os
     env = dict(os.environ)
+    # The fresh copy's src/ (if any) and root are importable for both modes, as an editable install would be.
+    env["PYTHONPATH"] = os.pathsep.join([str(run_dir / "src"), str(run_dir)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     if a.module:
-        env["PYTHONPATH"] = os.pathsep.join([str(run_dir / "src"), str(run_dir)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
         cmd = [sys.executable, "-m", a.module]
     else:
         cmd = [sys.executable, a.script]
