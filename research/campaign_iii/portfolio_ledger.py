@@ -48,6 +48,10 @@ def classify(m):
     if st != "completed":
         return "failed"
     steps = int(m.get("training_steps") or 0)
+    # Native protocols run to completion (SPECTRA/SYMBIOSIS/ANTIPODE) and fresh-panel evaluations (Supermix lineage)
+    # are genuine scientific runs even though they emit no optimizer-step counter; their steps stay 0, not inferred.
+    if proto in ("c3_native_protocol_repair", "c3_native_protocol_replication", "c3_supermix_breadth"):
+        return "genuine"
     if proto.startswith(LOOP) and steps > 0:
         return "genuine"
     if ("steps" in em or "epochs" in em) and em.get("native_counter_absent") is None and steps > 1:
