@@ -63,6 +63,13 @@ def main():
     if stale.exists():
         shutil.rmtree(stale)
     stale.mkdir(parents=True, exist_ok=True)  # tools that write INTO the results dir expect it to exist
+    injected = {}
+    for spec in a.inject:
+        src, dest = spec.split("=", 1)
+        target = run_dir / dest
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, target)
+        injected[dest] = hashlib.sha256(target.read_bytes()).hexdigest()
     t0 = time.perf_counter()
     import os
     env = dict(os.environ)
