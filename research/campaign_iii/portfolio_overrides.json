@@ -154,10 +154,6 @@
   "execution_status": "blocked_with_documented_reason",
   "reason": "held-out split needs fly_run/experience.jsonl, absent from GitHub, HF and local copies"
  },
- "Supermix-expanse": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "not yet attempted; v1 checkpoint 599 MB on HF"
- },
  "FLIPPER-ONE-SIMULATOR": {
   "execution_status": "training_not_applicable",
   "reason": "browser simulator of a hardware device UI; no learning or experiment protocol"
@@ -420,11 +416,6 @@
   "reason": "ecosystem simulator library (run_batch needs ScenarioConfig objects); no learning endpoint",
   "force": true
  },
- "Envo-agent-os": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "builds a 16-bit x86 bootable ISO; running it needs an x86 emulator (QEMU) and this machine is ARM64 (Snapdragon)",
-  "force": true
- },
  "Chrono-Gravity": {
   "execution_status": "training_not_applicable",
   "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
@@ -543,6 +534,11 @@
  "Ecosystem-Simulator-Experiment": {
   "execution_status": "blocked_with_documented_reason",
   "reason": "repository no longer exists on GitHub (HTTP 404: deleted or renamed); nothing to inspect",
+  "force": true
+ },
+ "Ecosystem-Simulator-Experimental-Adaptive": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "real-time TF.js artificial-life sandbox; runMetaEvolution drives the live canvas with no defined protocol, control arm or endpoint (source scan)",
   "force": true
  }
 }
