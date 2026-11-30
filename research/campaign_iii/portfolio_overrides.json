@@ -162,16 +162,6 @@
   "execution_status": "training_not_applicable",
   "reason": "browser simulator of a hardware device UI; no learning or experiment protocol"
  },
- "EcoSim": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "native entry module exits without doing any work; correct experiment entry point still to be identified",
-  "force": true
- },
- "OMNIS-COGNITIVE": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "native entry module exits without doing any work; correct experiment entry point still to be identified",
-  "force": true
- },
  "AR-Fire-Lab": {
   "execution_status": "training_not_applicable",
   "reason": "source review: AR Fire Lab **AR Fire Lab** is an experimental browser-based augmented reality fire engine built with **A-Frame** and **AR.js**. It turns a "
@@ -325,8 +315,9 @@
   "reason": "GUI DSL-to-PyTorch architecture sandbox (tool, no fixed experiment protocol)"
  },
  "NEUROWEAVE-ANALOG": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "documentation-only design programme (23 Markdown files, no implementation)"
+  "execution_status": "training_not_applicable",
+  "reason": "documentation-only design programme (23 Markdown files, no implementation)",
+  "force": true
  },
  "Reflect-Cognitive-Studio": {
   "execution_status": "training_not_applicable",
@@ -423,5 +414,15 @@
  "website-compare": {
   "execution_status": "training_not_applicable",
   "reason": "source review: Resilient Site Comparator v2.2 A modern single-file web app for comparing two websites with resilient fetch handling, automatic fallback rep"
+ },
+ "EnviroGen": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "ecosystem simulator library (run_batch needs ScenarioConfig objects); no learning endpoint",
+  "force": true
+ },
+ "Envo-agent-os": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "builds a 16-bit x86 bootable ISO; running it needs an x86 emulator (QEMU) and this machine is ARM64 (Snapdragon)",
+  "force": true
  }
 }
