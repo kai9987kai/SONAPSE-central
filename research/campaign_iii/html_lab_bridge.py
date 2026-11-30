@@ -22,12 +22,15 @@ def main():
     ap.add_argument("--repo", type=Path, required=True)
     ap.add_argument("--pin", required=True)
     ap.add_argument("--html", required=True, help="repo-relative page")
-    ap.add_argument("--lab", choices=["twosoma", "oddity", "neuroweave", "fractal"], required=True)
+    ap.add_argument("--lab", choices=["twosoma", "oddity", "neuroweave", "fractal", "expr"], required=True)
     ap.add_argument("--seeds", default="")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--timeout", type=int, default=1500)
     ap.add_argument("--worlds", type=int, default=10)
     ap.add_argument("--step-clicks", type=int, default=300, help="fractal: Step clicks at speed 5 (= 5 agent ticks each)")
+    ap.add_argument("--setup", default="", help="expr mode: JS run once after load (calls the lab's own function)")
+    ap.add_argument("--wait", default="", help="expr mode: JS boolean expression polled until true")
+    ap.add_argument("--collect", default="", help="expr mode: JS expression whose JSON value is the result")
     ap.add_argument("--output", type=Path, required=True)
     a = ap.parse_args()
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=a.repo, text=True).strip()
@@ -46,7 +49,14 @@ def main():
         page.goto(page_path.as_uri())
         page.wait_for_timeout(1500)
         page.set_default_timeout(a.timeout * 1000)
-        if a.lab == "twosoma":
+        if a.lab == "expr":
+            # Generic mode: invoke the lab's own experiment function, wait for its own completion signal, read its own result.
+            if a.setup:
+                page.evaluate(f"() => {{ {a.setup} }}")
+            if a.wait:
+                page.wait_for_function(f"() => Boolean({a.wait})", polling=500, timeout=a.timeout * 1000)
+            result = page.evaluate(f"() => JSON.parse(JSON.stringify({a.collect}))")
+        elif a.lab == "twosoma":
             seeds = [int(s) for s in a.seeds.split(",")]
             result = page.evaluate("""async (seeds) => {
                 const cfg = currentConfig(); const out = [];
