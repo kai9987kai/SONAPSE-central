@@ -150,10 +150,6 @@
   "execution_status": "blocked_with_documented_reason",
   "reason": "GUI/web live twin with no batch arguments; needs a headless driver"
  },
- "supermix-archimedes": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "held-out split needs fly_run/experience.jsonl, absent from GitHub, HF and local copies"
- },
  "FLIPPER-ONE-SIMULATOR": {
   "execution_status": "training_not_applicable",
   "reason": "browser simulator of a hardware device UI; no learning or experiment protocol"
@@ -253,10 +249,6 @@
  "Quantum-Nexus-Advanced-Neural-Interface-Simulation": {
   "execution_status": "training_not_applicable",
   "reason": "source review: Quantum Nexus v7 — Research Cockpit **Quantum Nexus v7** is an advanced browser-based quantum-neural simulation interface built as a single "
- },
- "Race-ai": {
-  "execution_status": "blocked_with_documented_reason",
-  "reason": "turtle-graphics GUI learning loop with no headless mode"
  },
  "Rendering-experiments": {
   "execution_status": "training_not_applicable",
