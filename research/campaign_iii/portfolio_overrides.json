@@ -161,5 +161,15 @@
  "FLIPPER-ONE-SIMULATOR": {
   "execution_status": "training_not_applicable",
   "reason": "browser simulator of a hardware device UI; no learning or experiment protocol"
+ },
+ "EcoSim": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "native entry module exits without doing any work; correct experiment entry point still to be identified",
+  "force": true
+ },
+ "OMNIS-COGNITIVE": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "native entry module exits without doing any work; correct experiment entry point still to be identified",
+  "force": true
  }
 }

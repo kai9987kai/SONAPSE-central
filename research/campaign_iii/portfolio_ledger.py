@@ -112,7 +112,9 @@ if _ov.exists():
     OV = json.loads(_ov.read_text(encoding="utf-8"))
     for r in rows:
         o = OV.get(r["repository"])
-        if o and r["genuine_runs"] == 0:
+        if o and (r["genuine_runs"] == 0 or o.get("force")):
+            if o.get("force"):
+                r["genuine_runs"] = 0
             r["execution_status"] = o["execution_status"]
             r["audit_blocker"] = r["audit_blocker"] or o["reason"]
             r["disposition_reason"] = o["reason"]
