@@ -22,10 +22,12 @@ def main():
     ap.add_argument("--repo", type=Path, required=True)
     ap.add_argument("--pin", required=True)
     ap.add_argument("--html", required=True, help="repo-relative page")
-    ap.add_argument("--lab", choices=["twosoma", "oddity", "neuroweave"], required=True)
+    ap.add_argument("--lab", choices=["twosoma", "oddity", "neuroweave", "fractal"], required=True)
     ap.add_argument("--seeds", default="")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--timeout", type=int, default=1500)
+    ap.add_argument("--worlds", type=int, default=10)
+    ap.add_argument("--step-clicks", type=int, default=300, help="fractal: Step clicks at speed 5 (= 5 agent ticks each)")
     ap.add_argument("--output", type=Path, required=True)
     a = ap.parse_args()
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=a.repo, text=True).strip()
@@ -58,6 +60,28 @@ def main():
             page.evaluate("() => window.oddityTest.runBatch()")
             result = page.evaluate("""() => ({stats: document.getElementById('benchStats')?.innerText || '',
                 rows: [...document.querySelectorAll('#batchRows tr')].map(tr => [...tr.cells].map(c => c.innerText))})""")
+        elif a.lab == "fractal":
+            # Arms differ ONLY in the lab's own controls; worlds are the lab's deterministic reseed sequence.
+            arms = {"default": {}, "no_plasticity": {"plasticity": "0"}, "random_topology": {"topology": "random"}}
+            rows = []
+            for k in range(a.worlds):
+                for arm, ctl in arms.items():
+                    page.goto(page_path.as_uri())
+                    page.wait_for_timeout(600)
+                    page.evaluate("""([ctl, k]) => {
+                        const set = (id, v) => { const el = document.getElementById(id); el.value = v;
+                            el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); };
+                        for (const [id, v] of Object.entries(ctl)) set(id, v);
+                        set('speed', '5');
+                        if (k === 0) document.getElementById('reset').click();
+                        for (let i = 0; i < k; i++) document.getElementById('reseed').click(); }""", [ctl, k])
+                    m = page.evaluate("""(n) => { for (let i = 0; i < n; i++) document.getElementById('step').click();
+                        const t = id => document.getElementById(id).textContent;
+                        return {steps: t('steps'), gathered: t('gathered'), found: t('found'), energy: t('energy'),
+                                reward: t('reward'), survival: t('survival'), coverage: t('coverage'),
+                                plasticUpdates: t('plasticUpdates'), distance: t('distance'), collisions: t('collisions'), velocity: t('velocity'), worldTag: t('worldTag'), status: t('status')}; }""", a.step_clicks)
+                    rows.append(dict(world=k, arm=arm, controls=ctl, **m))
+            result = {"arms": arms, "worlds": a.worlds, "step_clicks": a.step_clicks, "rows": rows}
         else:
             page.evaluate("(s) => { const el = document.getElementById('seed') || document.querySelector('[id*=seed]'); if (el) { el.value = s; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); } }", str(a.seed))
             out = {}
