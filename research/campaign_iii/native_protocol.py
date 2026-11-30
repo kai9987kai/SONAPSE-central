@@ -61,6 +61,7 @@ def main():
         raise SystemExit("--results must be a subdirectory of the repository, never its root")
     if stale.exists():
         shutil.rmtree(stale)
+    stale.mkdir(parents=True, exist_ok=True)  # tools that write INTO the results dir expect it to exist
     t0 = time.perf_counter()
     import os
     env = dict(os.environ)

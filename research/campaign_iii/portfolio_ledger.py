@@ -106,10 +106,21 @@ for p in projects:
         execution_status=exec_status,
         extended_status="not_started" if not native else ("extended_started" if secs > 600 else "pilot_scale_only")))
 
+# Source-inspected dispositions (README + file tree reviewed per repository), applied only where no genuine run exists.
+_ov = Path(__file__).with_name("portfolio_overrides.json")
+if _ov.exists():
+    OV = json.loads(_ov.read_text(encoding="utf-8"))
+    for r in rows:
+        o = OV.get(r["repository"])
+        if o and r["genuine_runs"] == 0:
+            r["execution_status"] = o["execution_status"]
+            r["audit_blocker"] = r["audit_blocker"] or o["reason"]
+            r["disposition_reason"] = o["reason"]
+
 rows.sort(key=lambda r: (r["programme"], r["repository"].lower()))
 OUT.mkdir(parents=True, exist_ok=True)
 with (OUT / "REPOSITORY_EVIDENCE_COMPLETION.csv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0]))
+    w = csv.DictWriter(f, fieldnames=sorted({k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 99))
     w.writeheader()
     w.writerows(rows)
 (OUT / "REPOSITORY_EVIDENCE_COMPLETION.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")

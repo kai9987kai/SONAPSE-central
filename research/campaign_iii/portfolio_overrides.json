@@ -1,0 +1,165 @@
+{
+ "Sitmap-generator": {
+  "execution_status": "training_not_applicable",
+  "reason": "XML sitemap generation tool (SEO utility)",
+  "evidence": "Sitemap Generator A fast, modern, and easy-to-use sitemap generation tool for creating XML sitemaps for websites of any size. Designed for developers, SEO specialists, and website owners, Sitemap Gene"
+ },
+ "NexusSearch": {
+  "execution_status": "training_not_applicable",
+  "reason": "C11 JSON document search engine (infrastructure)",
+  "evidence": "NexusSearch 0.2 NexusSearch is a dependency-free C11 engine for searching local JSON documents. Build an immutable snapshot, query it from the command line or Python, or explore it in the included loc"
+ },
+ "Omega-Chat": {
+  "execution_status": "training_not_applicable",
+  "reason": "chat application with stored conversation data; no experiment protocol",
+  "evidence": ""
+ },
+ "androidClone": {
+  "execution_status": "training_not_applicable",
+  "reason": "browser mobile-OS UI simulation",
+  "evidence": "NovaDroid Web OS 2026 Ultra A highly interactive browser-based mobile operating system simulation built entirely with HTML, CSS, and JavaScript. NovaDroid started as an Android-inspired web interface "
+ },
+ "AURA-PCB": {
+  "execution_status": "training_not_applicable",
+  "reason": "browser PCB/EDA design workspace (engineering tool)",
+  "evidence": "AURA PCB Design Suite AURA PCB is a browser-based EDA (Electronic Design Automation) workspace for circuit exploration and preliminary board analysis. It integrates schematic capture, grid-snapped boa"
+ },
+ "ClayOS": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-file iOS-style UI art piece",
+  "evidence": "ClayOS 18 A self-contained, interactive polymer clay iOS 18 simulation built in a single zero-dependency HTML file ([clay_ios.html](./clay_ios.html)). Designed around hand-sculpted SVG textures, plast"
+ },
+ "Drag-n-Drop-Animation-Builder": {
+  "execution_status": "training_not_applicable",
+  "reason": "browser animation studio",
+  "evidence": "Animation Builder V3 – Experimental Animation Studio A standalone HTML, CSS, and JavaScript animation studio for building animated scenes directly in the browser. It supports draggable shapes, text, e"
+ },
+ "Flappy-bird-Clone": {
+  "execution_status": "training_not_applicable",
+  "reason": "arcade game",
+  "evidence": "Neo Flap — Advanced Canvas Game Neo Flap is a polished, single-file browser game inspired by classic flap-style arcade games. It upgrades a simple canvas prototype into a smoother, more complete exper"
+ },
+ "HtmlGridLayout-Generator": {
+  "execution_status": "training_not_applicable",
+  "reason": "web layout builder",
+  "evidence": "HtmlGridLayout-Generator Interactive Grid Builder Interactive Grid Builder is a simple web tool that allows users to create and customize a grid-based layout with draggable elements. It is built using"
+ },
+ "Microsoft-Small-Basic-Examples": {
+  "execution_status": "training_not_applicable",
+  "reason": "beginner programming examples",
+  "evidence": "Microsoft-Small-Basic-Examples Microsoft Smal Basic is very simple programming language I have decided to put a few examples on this page to help beginners"
+ },
+ "Neon-Bio-OS": {
+  "execution_status": "training_not_applicable",
+  "reason": "UI concept mockup",
+  "evidence": "Neon Bio-OS **Neon Bio-OS** is a browser-based experimental interface concept that blends **neon cyber aesthetics** with **bio/ecosystem-inspired system design**. > “Based on your extensive history of"
+ },
+ "PinBall": {
+  "execution_status": "training_not_applicable",
+  "reason": "Unity pinball game",
+  "evidence": "PinBall A Unity pinball game built with physics-based ball movement, flipper controls, plunger launching, relaunch handling, custom materials, and a simple 3D table setup. 🎮 Overview **PinBall** is a "
+ },
+ "PyCMD": {
+  "execution_status": "training_not_applicable",
+  "reason": "command shell utility",
+  "evidence": "PyCMD PyCMD is a small Python command shell for Windows-style workflows when you want a simple CMD-like prompt from Python. It is a single file with no third-party dependencies — copy `PythonCMD.py` a"
+ },
+ "SEO-optimisedpage": {
+  "execution_status": "training_not_applicable",
+  "reason": "portfolio web page",
+  "evidence": "SEO-optimisedpage — Kai William Piper's Creative Technology Portfolio [![HTML5](https://img.shields.io/badge/HTML5-single--file-E34F26?logo=html5&logoColor=white)](index.html) [![CSS3](https://img.shi"
+ },
+ "Warcraft-camera-unity": {
+  "execution_status": "training_not_applicable",
+  "reason": "Unity camera script",
+  "evidence": "Unity README: Warcraft Camera Controller Overview The `WarcraftCameraController` is a Unity script designed to create a camera system similar to the one used in Warcraft games. It locks the camera at "
+ },
+ "Stick-Figure": {
+  "execution_status": "training_not_applicable",
+  "reason": "animation rig tool",
+  "evidence": "Stick-Figure Alive A browser-based **stick figure rig lab** focused on animation systems: **IK**, **keyframes**, clip playback, terrain interaction, balance/COM tooling, and simple “beat-reactive” aut"
+ },
+ "NexusBioTwin": {
+  "execution_status": "training_not_applicable",
+  "reason": "mission/pipeline compiler (planning tool, produces plans not measurements)",
+  "evidence": "NexusBioTwin NexusBioTwin is a local-first mission compiler for a genome-to-habitat digital twin stack. It turns a mission JSON file into: - a staged pipeline plan - a safety and review checklist - a "
+ },
+ "OmniForge": {
+  "execution_status": "training_not_applicable",
+  "reason": "orchestration platform for other repos (tool benchmarks only)",
+  "evidence": "OmniForge AI Workbench Windows-first local AI orchestration platform that unifies multiple repos/tools into one CLI + REST API + dashboard. It combines: - `Supermix_27` (local chat runtime) - `NeuroDS"
+ },
+ "Atom-Sim": {
+  "execution_status": "training_not_applicable",
+  "reason": "educational atomic-structure visualiser (Pygame)",
+  "evidence": "Atom Simulation Atom Simulation is an interactive Pygame desktop app for exploring basic atomic structure. It keeps the original animated electron idea, then adds richer educational views for shells, "
+ },
+ "Agent-Mouse-Simulation": {
+  "execution_status": "training_not_applicable",
+  "reason": "controls the real desktop mouse via pyautogui from screen captures; cannot run safely or reproducibly headless",
+  "evidence": "Agent Mouse Simulation This project simulates an AI-controlled mouse agent that interacts with the screen using pyautogui. The agent uses a convolutional neural network (CNN) to make decisions based o"
+ },
+ "Marsgearboxsim": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "deterministic lumped-parameter gearbox simulator (no learning)",
+  "evidence": "Mars Gearbox Sim — MarsGearboxSim Educational **lumped-parameter** simulator for a **single spur-gear stage** operating in a **Mars-like environment** (low-pressure CO₂, weak convection, cold ambient,"
+ },
+ "GutLining-Sim": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "educational deterministic exposure simulator",
+  "evidence": "Gut Lining Interaction Simulator **Advanced educational prototype for exploring how chemical identity, concentration, exposure time, gut region, mucus reserve, buffering, flow, tight junctions, and un"
+ },
+ "EcoWorld-Simulation": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "browser ecosystem scenario explorer (no learning endpoint)",
+  "evidence": "Virtual Eco-World — Regenerative Systems Lab An advanced single-file browser simulation for exploring ecosystem resilience, biodiversity, climate stress, pollution, habitat restoration, and nature-bas"
+ },
+ "plant-ecosystem-sim": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "browser greenhouse simulator (no learning endpoint)",
+  "evidence": "🌱 Frontier Plant Ecosystem Simulation An experimental, browser-based plant ecosystem simulator built with vanilla HTML, CSS, and JavaScript. It models a small “digital twin” greenhouse where plants gr"
+ },
+ "NeuroPulse-CableLab": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "deterministic Hodgkin-Huxley cable simulator (numerical tool)",
+  "evidence": "NeuroPulse CableLab v3.0 — Enhanced, backward-compatible browser workbench **A single-file, offline-capable multi-compartment Hodgkin–Huxley simulator for education and numerical experimentation.** > "
+ },
+ "Num-Network": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "single-neuron logistic regression demo on a tiny CSV",
+  "evidence": "Num-Network A tiny, **numeric** “chatbot” experiment that uses a **single-neuron neural network (logistic regression)** to map **(user_id, message_id) → response_score**. It trains from a CSV (`chat_d"
+ },
+ "EvolvedNeuralNetworks": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "one-file NEAT demo without an experiment protocol",
+  "evidence": "EvolvedNeuralNetworks Project Overview In this project, we combine the concepts of neural networks and genetic algorithms. Utilizing Python's NeuroEvolution of Augmenting Topologies (NEAT) package, we"
+ },
+ "didactic-lamp": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "C++17 sandbox needs a C++ compiler; none installed (CMake only)"
+ },
+ "Causeway": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "web-server workbench only (tools/serve.py); no batch experiment mode"
+ },
+ "MOLT": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "browser-only JS lab with no exposed experiment API; needs a click-driven bridge like SONAPSE-FRACTAL"
+ },
+ "NEUROHIVE": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "GUI/web live twin with no batch arguments; needs a headless driver"
+ },
+ "supermix-archimedes": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "held-out split needs fly_run/experience.jsonl, absent from GitHub, HF and local copies"
+ },
+ "Supermix-expanse": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "not yet attempted; v1 checkpoint 599 MB on HF"
+ },
+ "FLIPPER-ONE-SIMULATOR": {
+  "execution_status": "training_not_applicable",
+  "reason": "browser simulator of a hardware device UI; no learning or experiment protocol"
+ }
+}
