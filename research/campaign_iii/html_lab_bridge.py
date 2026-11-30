@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--setup", default="", help="expr mode: JS run once after load (calls the lab's own function)")
     ap.add_argument("--wait", default="", help="expr mode: JS boolean expression polled until true")
     ap.add_argument("--collect", default="", help="expr mode: JS expression whose JSON value is the result")
+    ap.add_argument("--serve", action="store_true", help="serve the repo over local HTTP (ES-module pages cannot load from file://)")
     ap.add_argument("--output", type=Path, required=True)
     a = ap.parse_args()
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=a.repo, text=True).strip()
@@ -40,13 +41,22 @@ def main():
     html_sha = hashlib.sha256(page_path.read_bytes()).hexdigest()
     from playwright.sync_api import sync_playwright
 
+    url = page_path.as_uri()
+    server = None
+    if a.serve:
+        import functools, http.server, threading
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(a.repo.resolve()))
+        handler.log_message = lambda *args, **kw: None
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_address[1]}/{a.html}"
     errors, t0 = [], time.perf_counter()
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-        page.goto(page_path.as_uri())
+        page.goto(url)
         page.wait_for_timeout(1500)
         page.set_default_timeout(a.timeout * 1000)
         if a.lab == "expr":
@@ -104,6 +114,8 @@ def main():
                     rows: [...document.querySelectorAll('#{rows} tr')].map(tr => [...tr.cells].map(c => c.innerText))}})""")
             result = out
         browser.close()
+    if server:
+        server.shutdown()
     rec = dict(lab=a.lab, repository_revision=rev, html=a.html, html_sha256=html_sha, seeds=a.seeds, seed=a.seed,
                wall_seconds=time.perf_counter() - t0, console_errors=errors[:50], result=result)
     a.output.parent.mkdir(parents=True, exist_ok=True)

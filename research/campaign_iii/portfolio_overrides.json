@@ -424,5 +424,125 @@
   "execution_status": "blocked_with_documented_reason",
   "reason": "builds a 16-bit x86 bootable ISO; running it needs an x86 emulator (QEMU) and this machine is ARM64 (Snapdragon)",
   "force": true
+ },
+ "Chrono-Gravity": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Doorbell-Simulator": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "interactive-agents": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Multi-Agent-Ontoverse": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Quantum-Fractal-Nexus": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Winclone": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Hybrid-Super-Brain-Simulation": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Neuraword": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "MultiModalFusion": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Neuro-Visual-Synth-Lab": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "RSI-Laboratory": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "Hyper-EvoBlob-Simulation": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "MVM-Metabolic-Virtual-Machine": {
+  "execution_status": "training_not_applicable",
+  "reason": "single-page visual/animation with no experiment function, seeded protocol or measured endpoint (source scan)",
+  "force": true
+ },
+ "BIOLAB": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); window.bioLab exposes section state only",
+  "force": true
+ },
+ "NeuroFusion-Reactor": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); window.__neurofusion exposes a live sim object only",
+  "force": true
+ },
+ "Bot-research-lab": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); runExperimentStep advances an open-ended generation loop",
+  "force": true
+ },
+ "Arm-Nerve-Simulation": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); runLesionSignal is a single lesion toggle",
+  "force": true
+ },
+ "3d-animal-simulator-Hybrid-Agent": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); experimentEndpoint is a readout of the live world",
+  "force": true
+ },
+ "Combined-Agents": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); evaluateWorldPressure is a live readout",
+  "force": true
+ },
+ "ChatBot-Trainer": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); evaluate() scores a user-built chatbot",
+  "force": true
+ },
+ "Neural-Network-Playground": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); runTests() is a software self-test",
+  "force": true
+ },
+ "evolution-simulator": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); turtle GUI scripts plus a browser game",
+  "force": true
+ },
+ "UnifiedThinkingEngine": {
+  "execution_status": "training_not_applicable_deterministic_tool",
+  "reason": "interactive sandbox: state can be stepped or read, but no defined protocol, control arm or endpoint to evaluate (source scan); nexusmind framework with an API server; no experiment protocol",
+  "force": true
+ },
+ "Ecosystem-Simulator-Experiment": {
+  "execution_status": "blocked_with_documented_reason",
+  "reason": "repository no longer exists on GitHub (HTTP 404: deleted or renamed); nothing to inspect",
+  "force": true
  }
 }
