@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=3000)
     ap.add_argument("--exclude", default="", help="comma list of repo-relative dirs NOT copied (e.g. archived checkpoints) so state is regenerated")
+    ap.add_argument("--inject", action="append", default=[], help="SRC=DEST: copy a declared variant file into the fresh copy before running (recorded with its hash)")
     ap.add_argument("--interpreter", default="", help="run the script with this executable (e.g. node) instead of Python")
     ap.add_argument("--extra-files", default="", help="comma list of repo-relative output files outside --results to hash and keep")
     ap.add_argument("args", nargs="*")
@@ -95,7 +96,7 @@ def main():
         f = run_dir / rel
         if f.is_file():
             files[rel] = dict(sha256=hashlib.sha256(f.read_bytes()).hexdigest(), bytes=f.stat().st_size)
-    receipt = dict(repository_revision=rev, excluded_from_copy=excluded, script=a.script or f"-m {a.module}", args=a.args, returncode=proc.returncode, wall_seconds=wall,
+    receipt = dict(repository_revision=rev, excluded_from_copy=excluded, injected_files=injected, script=a.script or f"-m {a.module}", args=a.args, returncode=proc.returncode, wall_seconds=wall,
                    stdout_tail=proc.stdout[-6000:], stderr_tail=proc.stderr[-3000:], result_files=files,
                    native_counters=counters, native_counter_status="found" if counters else "absent_in_native_rows")
     a.output.parent.mkdir(parents=True, exist_ok=True)
