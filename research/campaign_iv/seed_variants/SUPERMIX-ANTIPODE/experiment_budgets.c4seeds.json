@@ -1,0 +1,105 @@
+{
+  "project": "SUPERMIX-ANTIPODE",
+  "schema_version": "1.0.0",
+  "hardware_profile": {
+    "cpu": "Snapdragon X Plus (8-core) @ 3.30 GHz (ARM64)",
+    "os": "Windows-11-10.0.28120-SP0 (ARM64)",
+    "python_version": "3.12.10",
+    "torch_version": "2.11.0+cpu",
+    "accelerator": "none (CPU-only)",
+    "total_ram_gb": 15.61,
+    "baseline_free_ram_gb": 1.57,
+    "baseline_free_disk_gb": 19.11,
+    "profiled_kernel_findings": {
+      "torch_transformer_encoder_layer_ms_per_step": 739.5,
+      "explicit_matmul_causal_attention_ms_per_step": 49.24,
+      "speedup_factor": 15.02,
+      "recommended_torch_threads": 4
+    }
+  },
+  "resource_caps": {
+    "max_rss_mb_per_process": 450,
+    "max_total_storage_mb": 150,
+    "max_single_checkpoint_mb": 5.0,
+    "max_run_wall_minutes_smoke": 2.0,
+    "max_run_wall_minutes_pilot": 8.0,
+    "max_run_wall_minutes_primary": 20.0,
+    "max_run_wall_minutes_ablations": 12.0,
+    "paid_api_budget_usd": 0.0
+  },
+  "antigravity_supervision_budget": {
+    "reviewer_kind": "antigravity_direct_session",
+    "max_total_batches": 16,
+    "target_reviewed_batches": 12,
+    "pilot_batches": 4,
+    "primary_batches": 8,
+    "max_events_per_batch": 5,
+    "max_total_reviewed_events": 80,
+    "reserved_eval_batches": 2,
+    "allow_sealed_test_inspection": false,
+    "require_executable_val_gate": true
+  },
+  "model_defaults": {
+    "vocab_size": 108,
+    "max_seq_len": 64,
+    "hidden_size": 80,
+    "n_layers": 3,
+    "n_heads": 4,
+    "intermediate_size": 160,
+    "n_routed_experts": 4,
+    "top_k_experts": 2,
+    "sliding_window": 24,
+    "hybrid_ratio": 2,
+    "lora_rank": 4,
+    "poseidon_hash_buckets": 256
+  },
+  "tiers": {
+    "smoke": {
+      "seeds": [
+        7
+      ],
+      "train_per_task": 20,
+      "extra_train_per_task": 10,
+      "val_per_task": 6,
+      "cal_per_task": 6,
+      "sealed_test_per_task": 8,
+      "warmup_steps": 10,
+      "adapt_steps": 6,
+      "batch_size": 32,
+      "rollout_candidates": 2
+    },
+    "pilot": {
+      "seeds": [
+        11,
+        29
+      ],
+      "train_per_task": 80,
+      "extra_train_per_task": 40,
+      "val_per_task": 20,
+      "cal_per_task": 14,
+      "sealed_test_per_task": 25,
+      "warmup_steps": 90,
+      "adapt_steps": 55,
+      "batch_size": 40,
+      "rollout_candidates": 3
+    },
+    "primary": {
+      "seeds": [
+        606,
+        707,
+        808,
+        909,
+        1010
+      ],
+      "train_per_task": 80,
+      "extra_train_per_task": 40,
+      "val_per_task": 18,
+      "cal_per_task": 12,
+      "sealed_test_per_task": 24,
+      "warmup_steps": 90,
+      "adapt_steps": 45,
+      "batch_size": 40,
+      "rollout_candidates": 3
+    }
+  }
+}
