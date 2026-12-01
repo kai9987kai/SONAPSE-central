@@ -25,7 +25,8 @@ COLLECT = """() => { const nums = []; const bad = [];
 CHECKPOINTS = (10_000, 120_000, 600_000)
 
 
-def run_once(page_url, seed, start_js):
+def run_once(page_url, seed, start_js, checkpoints=None):
+    checkpoints = checkpoints or CHECKPOINTS
     from playwright.sync_api import sync_playwright
     errors, snaps, started = [], [], []
     with sync_playwright() as p:
@@ -42,7 +43,7 @@ def run_once(page_url, seed, start_js):
         except Exception as e: errors.append("start: " + str(e)[:150])
         pg.clock.run_for(500)
         t_prev = 0
-        for cp in CHECKPOINTS:
+        for cp in checkpoints:
             w0 = time.perf_counter(); pg.clock.run_for(cp - t_prev); wall = time.perf_counter() - w0; t_prev = cp
             s = pg.evaluate(COLLECT); s.update(sim_ms=cp, wall_s=wall)
             s["screen"] = hashlib.sha256(pg.screenshot(animations="allow")).hexdigest()[:16]
@@ -58,7 +59,10 @@ def main():
     ap.add_argument("--repo", type=Path, required=True); ap.add_argument("--html", required=True)
     ap.add_argument("--start-js", default="", help="optional: click the page's own start/run control")
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--horizons", default="10,120,600", help="simulated seconds at which state is read (heavy pages: 10,60,180)")
     a = ap.parse_args()
+    global CHECKPOINTS
+    CHECKPOINTS = tuple(int(float(x) * 1000) for x in a.horizons.split(","))
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=a.repo, text=True).strip()
     page = (a.repo / a.html).resolve()
     url = page.as_uri()
