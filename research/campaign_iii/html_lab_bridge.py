@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--timeout", type=int, default=1500)
     ap.add_argument("--worlds", type=int, default=10)
+    ap.add_argument("--world-offset", type=int, default=0, help="fractal: first world index (C-III used 0-9)")
     ap.add_argument("--step-clicks", type=int, default=300, help="fractal: Step clicks at speed 5 (= 5 agent ticks each)")
     ap.add_argument("--setup", default="", help="expr mode: JS run once after load (calls the lab's own function)")
     ap.add_argument("--wait", default="", help="expr mode: JS boolean expression polled until true")
@@ -84,7 +85,7 @@ def main():
             # Arms differ ONLY in the lab's own controls; worlds are the lab's deterministic reseed sequence.
             arms = {"default": {}, "no_plasticity": {"plasticity": "0"}, "random_topology": {"topology": "random"}}
             rows = []
-            for k in range(a.worlds):
+            for k in range(a.world_offset, a.world_offset + a.worlds):
                 for arm, ctl in arms.items():
                     page.goto(page_path.as_uri())
                     page.wait_for_timeout(600)
