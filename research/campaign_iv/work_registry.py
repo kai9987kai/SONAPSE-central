@@ -54,11 +54,14 @@ def main():
                  evidence=p.get("raw_artifact_refs") or [], blocker=None,
                  next_action="analyse outputs vs Campaign III" if st == "completed" else ("investigate failure" if st == "failed" else "wait for worker")))
     depth = json.loads((ROOT / "data/reports/campaign_iv/DEPTH_ASSESSMENT.json").read_text())
+    try: dispo = json.loads((ROOT / "data/registry/depth_dispositions.json").read_text())
+    except OSError: dispo = {}
     for r in depth:
         for m in r["missing"]:
             add(dict(id=f"depth_{r['repository']}_{m}", repository=r["repository"], objective=f"satisfy depth criterion: {m}",
                      protocol="to design (repository-specific)", source_revision=None, baseline=None, resources="tbd", estimated_compute_h=None,
-                     dependencies=[], state="queued" if r["queued_c4"] else "unplanned", completion_criteria=f"criterion '{m}' satisfied by a genuine run",
+                     dependencies=[], state=dispo.get(f"depth_{r['repository']}_{m}", {}).get("state") or ("queued" if r["queued_c4"] else "unplanned"),
+                     completion_criteria=f"criterion '{m}' satisfied by a genuine run",
                      evidence=[], blocker=None, next_action="design protocol" if not r["queued_c4"] else "await queued replication"))
     for iid, repo, obj, proto, prefix, hours in DEEP:
         legs = {e: s for e, (s, _) in exps.items() if prefix and e.startswith(prefix)}
