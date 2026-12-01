@@ -100,8 +100,26 @@ def build():
     job("NEUROWEAVE-LAB", "sonapse", a, 5353, "Independent replicate/topology assay at base seed 5353.", 1600, script="research/campaign_iii/html_lab_bridge.py")
 
 
+def build_sims():
+    """Remaining browser-simulator protocol runs + EnviroGen sections, so all simulator compute is worker-accounted."""
+    done = {p.stem[len("proto_"):] for p in (ROOT / "data/workspaces/c4_sims").glob("proto_*.json")}
+    for line in (ROOT / "data/workspaces/c4_sims/entrypoints.txt").read_text().splitlines() + ["NeuroFusion-Reactor|neurofusion-reactor/index.html"]:
+        repo, _, html = line.partition("|")
+        if not html or repo in done: continue
+        eid = f"c4_sim_{repo}"
+        JOBS.append(dict(eid=eid, repo=repo, prog="shared", script="research/campaign_iv/sim_protocol.py", seed=1234, timeout=1500,
+                         hyp="Uniform simulator diagnostic: reproducibility, seed sensitivity, 600 s stability, cost (no learning endpoint).",
+                         args=["--repo", str(ROOT / "data/workspaces/sims" / repo), "--html", html,
+                               "--output", str(ROOT / "data/workspaces/c4_sims" / f"proto_{repo}.json")]))
+    for sec in "BCDE":
+        JOBS.append(dict(eid=f"c4_sim_EnviroGen_{sec}", repo="EnviroGen", prog="shared", script="research/campaign_iv/envirogen_study.py",
+                         seed=1000, timeout=7200, hyp=f"EnviroGen section {sec} (see envirogen_study.py docstring).",
+                         args=["--repo", str(ROOT / "data/workspaces/sims/EnviroGen"), "--section", sec,
+                               "--output", str(ROOT / "data/workspaces/c4_sims/envirogen.json")]))
+
+
 if __name__ == "__main__":
-    build()
+    build_sims() if "--sims" in sys.argv else build()
     if "--dry-run" in sys.argv:
         for j in JOBS: print(j["eid"], " ".join(j["args"])[-180:])
         sys.exit()
@@ -109,6 +127,8 @@ if __name__ == "__main__":
     from nexus_research.schemas import EvidenceQuality, ExperimentManifest, ExperimentStatus, Programme, RuntimeTier
     from nexus_research.storage import NexusStore
     revs = {"sonapse": sys.argv[1], "supermix": sys.argv[2], "shared": sys.argv[1]}
+    if "--sims" in sys.argv:
+        for j in JOBS: j["prog"] = "shared"
     store = NexusStore(NexusConfig.load()); existing = {e.experiment_id for e in store.list_experiments()}
     queued = []
     for j in JOBS:
