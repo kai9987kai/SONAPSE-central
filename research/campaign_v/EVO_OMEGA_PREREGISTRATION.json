@@ -1,0 +1,18 @@
+{
+ "study": "Evo-OMEGA confirmatory (Campaign V)",
+ "frozen_before_data": true,
+ "repository_pin": "c343e7be2eeaff50e634966549d51cd34af3c54c",
+ "seeds": [3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016],
+ "seed_rationale": "16 pairs: exact two-sided sign test can reach p < 0.001; disjoint from prior panel 11,29,47,101,202",
+ "primary_endpoint": "adaptation_recovery_ratio (native metric, per run)",
+ "primary_contrasts": {
+  "gen_001": ["evolution_and_learning", "evolution_only"],
+  "gen_002_topology": ["modular", "random_erdos"],
+  "gen_003_lesion_repair": ["lesioned_autonomous_repair", "lesioned_no_repair"]
+ },
+ "test": "paired by seed; exact two-sided sign test + bootstrap 95% CI of the mean difference; Holm across the 3 primaries at alpha 0.05",
+ "secondary_endpoints": ["survival_fraction"],
+ "secondary_correction": "Holm within secondaries; reported as exploratory",
+ "native_labels_policy": "tool-generated 'supported' labels are NOT used as findings",
+ "horizon": "native default (total_ticks 180, shift at 90); no change"
+}
