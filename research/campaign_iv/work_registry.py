@@ -35,7 +35,7 @@ def main():
     if OUT.exists():
         prev = {i["id"]: i for i in json.loads(OUT.read_text()).get("items", [])}
     db = sqlite3.connect(ROOT / "data/nexus.db")
-    exps = {eid: (st, json.loads(p)) for eid, st, p in db.execute("select experiment_id,status,payload from experiments where experiment_id like 'c4_%'")}
+    exps = {eid: (st, json.loads(p)) for eid, st, p in db.execute("select experiment_id,status,payload from experiments where experiment_id like 'c4_%' or experiment_id like 'c5_%'")}
     items = []
 
     def add(item):
